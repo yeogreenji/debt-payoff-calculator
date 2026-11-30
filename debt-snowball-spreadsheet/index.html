@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debt Snowball Spreadsheet for Google Sheets &amp; Excel (How to Set One Up)</title>
+<meta name="description" content="How a debt snowball spreadsheet works, the columns you need, and the formulas that pick the next target debt. Free calculator to test your numbers, plus a ready-made Google Sheets and Excel template.">
+<link rel="canonical" href="https://yeogreenji.github.io/debt-payoff-calculator/debt-snowball-spreadsheet/">
+<meta property="og:image" content="https://yeogreenji.github.io/debt-payoff-calculator/debt-snowball-spreadsheet/debt.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HowTo","name":"Set up a debt snowball spreadsheet","step":[
+{"@type":"HowToStep","name":"List every debt","text":"One row per debt with balance, APR and minimum payment."},
+{"@type":"HowToStep","name":"Set one monthly budget","text":"The total you can put toward all debts each month. Extra = budget minus the sum of minimums."},
+{"@type":"HowToStep","name":"Rank the targets","text":"Snowball ranks by smallest balance, avalanche by highest APR. Only debts with a balance above zero are ranked."},
+{"@type":"HowToStep","name":"Build the monthly schedule","text":"Each month add interest (balance x APR / 12), pay minimums, then send the extra to the top-ranked debt."},
+{"@type":"HowToStep","name":"Read the payoff date","text":"The month a debt's balance reaches zero is its payoff date; the last one is your debt-free date."}]}
+</script>
+<style>
+:root{--bg:#faf8f4;--card:#fff;--ink:#1d2321;--muted:#5d6763;--line:#e3ded5;--accent:#1f6f5c;--accent2:#c8553d;--soft:#eef5f2;--warn:#fff4e5}
+@media (prefers-color-scheme:dark){:root{--bg:#141817;--card:#1d2321;--ink:#eef1ef;--muted:#a3aeaa;--line:#323a37;--accent:#5fc3a5;--accent2:#f08a70;--soft:#1f2c28;--warn:#3a2f1e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:880px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.9rem;line-height:1.2;margin:.2em 0 .3em}
+h2{font-size:1.3rem;margin:2em 0 .5em}
+p.lead{color:var(--muted);margin:0 0 1.2em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:6px 4px;text-align:left;border-bottom:1px solid var(--line);font-size:.95rem}
+th{font-weight:600;color:var(--muted);font-size:.85rem}
+input,select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;min-width:0}
+td.x{width:36px}
+button{font:inherit;border:0;border-radius:8px;padding:9px 14px;cursor:pointer}
+.btn{background:var(--accent);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600}
+.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
+.del{background:transparent;color:var(--muted);padding:6px 8px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-top:12px}
+.row label{flex:1 1 200px;font-size:.9rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.res h3{margin:0 0 6px;font-size:1.05rem}
+.big{font-size:1.6rem;font-weight:700}
+.muted{color:var(--muted);font-size:.9rem}
+.win{outline:2px solid var(--accent)}
+.note{background:var(--warn);border-radius:8px;padding:10px 12px;margin-top:12px;font-size:.92rem}
+.cta{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:24px}
+.cta a.btn{display:inline-block;text-decoration:none;margin-top:8px}
+ol.order{margin:.3em 0 0;padding-left:1.2em}
+a{color:var(--accent)}
+footer{margin-top:40px;color:var(--muted);font-size:.85rem}
+@media (max-width:640px){.grid{grid-template-columns:1fr}.debts thead{display:none}.debts tr{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}.debts td{border:0;padding:0}.debts td.name{grid-column:1/3}.debts td.x{width:auto;align-self:end}.debts td[data-label]::before{content:attr(data-label);display:block;font-size:.78rem;color:var(--muted);margin-bottom:2px}}
+</style>
+
+</head>
+<body>
+<main>
+<p class="muted"><a href="../">← Free debt snowball vs avalanche calculator</a></p>
+<h1>Debt Snowball Spreadsheet: How to Set One Up in Google Sheets or Excel</h1>
+<p class="lead">A debt snowball spreadsheet answers one question every month: which debt gets the extra money, and when will each one be gone? Here is how it works, what to put in it, and the formulas behind it.</p>
+
+<h2>1. The columns you need</h2>
+<div class="card">
+<table>
+<thead><tr><th>Column</th><th>What goes in it</th></tr></thead>
+<tbody>
+<tr><td>Debt name</td><td>Credit card, car loan, student loan…</td></tr>
+<tr><td>Balance</td><td>What you owe today</td></tr>
+<tr><td>APR %</td><td>Yearly interest rate</td></tr>
+<tr><td>Minimum payment</td><td>The required monthly amount</td></tr>
+<tr><td>Priority</td><td>1 = gets the extra money first (calculated)</td></tr>
+<tr><td>Payoff month</td><td>When the balance reaches zero (calculated)</td></tr>
+</tbody>
+</table>
+</div>
+<p>Below the list, one cell holds your <b>monthly debt budget</b>. The extra money each month is that budget minus the sum of all minimums.</p>
+
+<h2>2. Ranking the next target</h2>
+<p>Snowball ranks by the smallest balance that is still above zero. Avalanche ranks by the highest APR. In Google Sheets or Excel the snowball priority for a row can be a COUNTIFS over the other open balances:</p>
+<div class="card"><code style="white-space:pre-wrap;word-break:break-word">=IF(B2&lt;=0, "", COUNTIFS($B$2:$B$11, "&gt;0", $B$2:$B$11, "&lt;"&amp;B2) + 1)</code></div>
+<p class="muted">For avalanche, count open debts with a higher APR instead: <code>COUNTIFS($B$2:$B$11,"&gt;0",$C$2:$C$11,"&gt;"&amp;C2)+1</code>. Ties need a tie-breaker column, or two debts get the same priority.</p>
+
+<h2>3. The monthly schedule</h2>
+<p>Each month, for every debt:</p>
+<ol>
+<li>Start balance = last month's end balance.</li>
+<li>Add interest: start balance × APR ÷ 12.</li>
+<li>Pay the minimum (or the whole balance if it is smaller).</li>
+<li>If it is the current target, also pay the extra plus every minimum freed up by debts already paid off.</li>
+<li>End balance = start + interest − payments.</li>
+</ol>
+<p>Repeat for up to 360 months. The first month a debt's end balance hits zero is its payoff month; the last one is your debt-free date.</p>
+<figure style="margin:16px 0"><img src="debt.jpg" alt="Debt payoff sheet showing method, extra per month, debt list with priority, payoff date and total interest" width="1200" height="900" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line)"><figcaption class="muted">The debt payoff tab of the template below: change the method cell and every date updates.</figcaption></figure>
+
+<h2>4. Test your numbers first (free)</h2>
+<p>Before building anything, put your debts into the <a href="../">free snowball vs avalanche calculator</a>. It runs the same month-by-month schedule and shows both methods side by side. Only one card? Use the <a href="../credit-card-payoff/">credit card payoff calculator</a>.</p>
+
+<div class="cta">
+<strong>Skip the build: ready-made template</strong>
+<p style="margin:.4em 0 0">The <b>2027 Budget &amp; Debt Payoff Spreadsheet</b> already has all of the above for up to 10 debts, with snowball or avalanche in one dropdown, plus a monthly budget, a 1,500-row expense tracker and a dashboard. Works in Google Sheets (copy link) and Excel (.xlsx). One-time $9.99.</p>
+<a class="btn" href="https://jihyunan.gumroad.com/l/budget-sheet?utm_source=snowball-guide">Get the spreadsheet</a>
+</div>
+
+<figure style="margin:24px 0 0"><img src="dashboard.jpg" alt="Yearly budget dashboard with income vs spending chart" width="1200" height="900" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line)"><figcaption class="muted">Dashboard tab: income vs spending for the year.</figcaption></figure>
+<figure style="margin:16px 0 0"><img src="budget.jpg" alt="Monthly budget vs actual by category" width="1200" height="900" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line)"><figcaption class="muted">Budget tab: planned vs actual by category, filled from the expense log.</figcaption></figure>
+
+<h2>FAQ</h2>
+<p><b>Snowball or avalanche?</b><br>Avalanche usually costs less interest; snowball closes accounts sooner. The calculator shows the dollar difference for your debts.</p>
+<p><b>Does the extra stay the same when a debt is paid off?</b><br>It grows. The paid-off debt's minimum joins the extra, which is why it is called a snowball.</p>
+<p><b>Google Sheets or Excel?</b><br>Either. Use only functions both support (SUMIFS, COUNTIFS, MIN, EDATE, IFERROR) and the same file works in both.</p>
+<a href="../" class="muted">Free debt payoff calculator</a>
+<footer>Estimates only, not financial advice. Made by Brie Lab.</footer>
+</main>
+</body>
+</html>
