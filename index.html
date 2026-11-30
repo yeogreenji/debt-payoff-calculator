@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debt Snowball vs Avalanche Calculator (Free, No Sign-up)</title>
+<meta name="description" content="Free debt payoff calculator. Enter your debts, APRs and monthly budget to see your debt-free date, total interest and payoff order with the snowball or avalanche method. Runs in your browser, nothing is uploaded.">
+<link rel="canonical" href="https://yeogreenji.github.io/debt-payoff-calculator/">
+<meta property="og:title" content="Debt Snowball vs Avalanche Calculator">
+<meta property="og:description" content="See your debt-free date and total interest, snowball vs avalanche, side by side.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yeogreenji.github.io/debt-payoff-calculator/">
+<meta property="og:image" content="https://yeogreenji.github.io/debt-payoff-calculator/preview.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Debt Snowball vs Avalanche Calculator","url":"https://yeogreenji.github.io/debt-payoff-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Compare the debt snowball and debt avalanche methods: debt-free date, months to payoff, total interest and payoff order."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is the difference between the debt snowball and the debt avalanche?","acceptedAnswer":{"@type":"Answer","text":"Both pay the minimum on every debt and put all extra money on one target debt. Snowball targets the smallest balance first, which gives quick wins. Avalanche targets the highest interest rate first, which costs less interest in total."}},
+{"@type":"Question","name":"Which method saves more money?","acceptedAnswer":{"@type":"Answer","text":"With the same payments, the avalanche method almost always costs less interest than the snowball method. The gap depends on how different your interest rates are; this calculator shows the exact difference for your numbers."}},
+{"@type":"Question","name":"How is interest calculated?","acceptedAnswer":{"@type":"Answer","text":"Each month, interest is the balance times APR divided by 12, added before the payment. When a debt is paid off, its freed-up payment rolls to the next target the same month."}},
+{"@type":"Question","name":"Is my data saved or uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The calculation runs in your browser. Nothing is sent to a server."}}
+]}
+</script>
+<style>
+:root{--bg:#faf8f4;--card:#fff;--ink:#1d2321;--muted:#5d6763;--line:#e3ded5;--accent:#1f6f5c;--accent2:#c8553d;--soft:#eef5f2;--warn:#fff4e5}
+@media (prefers-color-scheme:dark){:root{--bg:#141817;--card:#1d2321;--ink:#eef1ef;--muted:#a3aeaa;--line:#323a37;--accent:#5fc3a5;--accent2:#f08a70;--soft:#1f2c28;--warn:#3a2f1e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:880px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.9rem;line-height:1.2;margin:.2em 0 .3em}
+h2{font-size:1.3rem;margin:2em 0 .5em}
+p.lead{color:var(--muted);margin:0 0 1.2em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:6px 4px;text-align:left;border-bottom:1px solid var(--line);font-size:.95rem}
+th{font-weight:600;color:var(--muted);font-size:.85rem}
+input,select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;min-width:0}
+td.x{width:36px}
+button{font:inherit;border:0;border-radius:8px;padding:9px 14px;cursor:pointer}
+.btn{background:var(--accent);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600}
+.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
+.del{background:transparent;color:var(--muted);padding:6px 8px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-top:12px}
+.row label{flex:1 1 200px;font-size:.9rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.res h3{margin:0 0 6px;font-size:1.05rem}
+.big{font-size:1.6rem;font-weight:700}
+.muted{color:var(--muted);font-size:.9rem}
+.win{outline:2px solid var(--accent)}
+.note{background:var(--warn);border-radius:8px;padding:10px 12px;margin-top:12px;font-size:.92rem}
+.cta{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:24px}
+.cta a.btn{display:inline-block;text-decoration:none;margin-top:8px}
+ol.order{margin:.3em 0 0;padding-left:1.2em}
+footer{margin-top:40px;color:var(--muted);font-size:.85rem}
+@media (max-width:640px){.grid{grid-template-columns:1fr}.debts thead{display:none}.debts tr{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}.debts td{border:0;padding:0}.debts td.name{grid-column:1/3}.debts td.x{width:auto;align-self:end}.debts td[data-label]::before{content:attr(data-label);display:block;font-size:.78rem;color:var(--muted);margin-bottom:2px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Debt Snowball vs Avalanche Calculator</h1>
+<p class="lead">Enter your debts and how much you can pay each month. See your debt-free date, total interest and payoff order for both methods. Free, no sign-up, runs in your browser.</p>
+
+<div class="card">
+<table class="debts" aria-label="Your debts">
+<thead><tr><th>Debt name</th><th>Balance ($)</th><th>APR (%)</th><th>Minimum payment ($)</th><th></th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<div class="row">
+<button class="ghost" id="add" type="button">+ Add debt</button>
+<label>Total monthly payment for all debts ($)<input id="budget" type="number" min="0" step="1" inputmode="decimal"></label>
+<button class="btn" id="calc" type="button">Calculate</button>
+</div>
+<div id="msg" class="note" hidden></div>
+</div>
+
+<div class="grid" id="results" hidden>
+<div class="card res" id="snow"></div>
+<div class="card res" id="aval"></div>
+</div>
+<p class="muted" id="diff"></p>
+
+<div class="cta">
+<strong>Want to track it every month?</strong>
+<p style="margin:.4em 0 0">The <b>2027 Budget &amp; Debt Payoff Spreadsheet</b> (Google Sheets + Excel) does this calculation for up to 10 debts and adds a monthly budget, a 1,500-row expense tracker and a dashboard. One-time $9.99, instant download.</p>
+<a class="btn" href="https://jihyunan.gumroad.com/l/budget-sheet?utm_source=calculator">Get the spreadsheet</a>
+</div>
+
+<h2>How the two methods work</h2>
+<p>Both methods pay the minimum on every debt each month. Everything left over from your monthly payment goes to one target debt. When that debt is gone, its whole payment rolls to the next target, so the amount aimed at your debts never shrinks.</p>
+<ul>
+<li><b>Snowball:</b> target the smallest balance first. You close accounts sooner, which many people find easier to stick with.</li>
+<li><b>Avalanche:</b> target the highest APR first. With the same payments it almost always costs less interest than the snowball.</li>
+</ul>
+<h2>How this calculator counts</h2>
+<p>Each month every balance grows by APR ÷ 12, then payments are applied: minimums first, then the extra to the target. If a debt is paid off mid-month, the unused part of its payment goes to the next target that month. Results are estimates: real lenders may compound daily, change rates or charge fees.</p>
+<h2>FAQ</h2>
+<p><b>Which method saves more money?</b><br>Avalanche, unless your rates are almost equal. The calculator shows the exact difference for your numbers.</p>
+<p><b>What if my payment does not cover the interest?</b><br>The calculator will tell you which debt keeps growing. Raise the monthly payment or that debt's minimum.</p>
+<p><b>Is my data saved?</b><br>No. Nothing leaves your browser.</p>
+<footer>Estimates only, not financial advice. Made by Brie Lab.</footer>
+</main>
+<script src="calc.js"></script>
+<script>
+const rows=document.getElementById('rows');
+function addRow(d={}){const tr=document.createElement('tr');tr.innerHTML=
+`<td class="name" data-label="Debt name"><input aria-label="Debt name" placeholder="e.g. Credit card" value="${d.n||''}"></td>
+<td data-label="Balance ($)"><input aria-label="Balance" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Balance" value="${d.b??''}"></td>
+<td data-label="APR (%)"><input aria-label="APR" type="number" min="0" step="0.01" inputmode="decimal" placeholder="APR %" value="${d.r??''}"></td>
+<td data-label="Minimum ($)"><input aria-label="Minimum payment" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Min" value="${d.m??''}"></td>
+<td class="x"><button class="del" type="button" aria-label="Remove">✕</button></td>`;
+tr.querySelector('.del').onclick=()=>tr.remove();rows.appendChild(tr);}
+[{n:'Credit card',b:4200,r:22.9,m:120},{n:'Car loan',b:9800,r:7.5,m:260},{n:'Store card',b:850,r:27.0,m:35},{n:'Personal loan',b:3000,r:11.0,m:95}].forEach(addRow);
+document.getElementById('budget').value=700;
+document.getElementById('add').onclick=()=>addRow();
+const fmt=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function when(m){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+m);return d.toLocaleDateString('en-US',{month:'long',year:'numeric'});}
+function card(el,title,r,best){el.classList.toggle('win',best);
+el.innerHTML=`<h3>${title}${best?' · less interest':''}</h3><div class="big">${when(r.months)}</div>
+<div class="muted">${r.months} months · total interest ${fmt(r.interest)} · total paid ${fmt(r.paid)}</div>
+<ol class="order">${r.order.map(o=>`<li>${o.name} — paid off in month ${o.month}</li>`).join('')}</ol>`;}
+document.getElementById('calc').onclick=()=>{
+const debts=[...rows.children].map((tr,i)=>{const v=[...tr.querySelectorAll('input')].map(x=>x.value);return{name:v[0]||('Debt '+(i+1)),balance:+v[1],apr:+v[2],min:+v[3]};}).filter(d=>d.balance>0);
+const budget=+document.getElementById('budget').value;const msg=document.getElementById('msg');
+const res=document.getElementById('results');
+const chk=DebtCalc.validate(debts,budget);
+if(chk){msg.textContent=chk;msg.hidden=false;res.hidden=true;document.getElementById('diff').textContent='';return;}
+const s=DebtCalc.simulate(debts,budget,'snowball'),a=DebtCalc.simulate(debts,budget,'avalanche');
+if(s.error||a.error){msg.textContent=s.error||a.error;msg.hidden=false;res.hidden=true;return;}
+msg.hidden=true;res.hidden=false;
+card(document.getElementById('snow'),'Snowball',s,s.interest<a.interest-0.005);
+card(document.getElementById('aval'),'Avalanche',a,a.interest<s.interest-0.005);
+const d=s.interest-a.interest;
+const [w,l,wr,lr]=d>=0?['Avalanche','snowball',a,s]:['Snowball','avalanche',s,a];
+document.getElementById('diff').textContent=Math.abs(d)<0.01?'Both methods cost the same interest for these numbers.':`${w} saves ${fmt(Math.abs(d))} in interest${wr.months<lr.months?` and ${lr.months-wr.months} month(s)`:''} compared with ${l}.`;
+};
+document.getElementById('calc').click();
+</script>
+</body>
+</html>

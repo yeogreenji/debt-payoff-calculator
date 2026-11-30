@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yeogreenji.github.io/debt-payoff-calculator/sitemap.xml
