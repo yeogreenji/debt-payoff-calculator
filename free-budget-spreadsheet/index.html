@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-3460345178700798">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3460345178700798" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Monthly Budget Spreadsheet Template (Excel &amp; Google Sheets)</title>
+<meta name="description" content="Free one-month budget spreadsheet for Excel and Google Sheets: income, 12 expense categories, planned vs actual, savings rate and a chart. Plus how to set up a monthly budget in 5 minutes.">
+<link rel="canonical" href="https://yeogreenji.github.io/debt-payoff-calculator/free-budget-spreadsheet/">
+<meta property="og:image" content="https://yeogreenji.github.io/debt-payoff-calculator/assets/cover.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is the budget spreadsheet really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Enter 0 at checkout on Gumroad and the .xlsx downloads right away. You can pay what you want if it helps you."}},
+{"@type":"Question","name":"Does it work in Google Sheets?","acceptedAnswer":{"@type":"Answer","text":"Yes. Upload the .xlsx to Google Drive, then choose Open with > Google Sheets. All formulas use SUM, IF, IFERROR, SUMIF and COUNTIF, which both Excel and Google Sheets support."}},
+{"@type":"Question","name":"What is a good savings rate?","acceptedAnswer":{"@type":"Answer","text":"A common rule of thumb is 20% of take-home pay (the 50/30/20 rule), but any positive savings rate is a start. The sheet shows yours automatically."}}
+]}
+</script>
+<style>
+:root{--bg:#faf8f4;--card:#fff;--ink:#1d2321;--muted:#5d6763;--line:#e3ded5;--accent:#1f6f5c;--accent2:#c8553d;--soft:#eef5f2;--warn:#fff4e5}
+@media (prefers-color-scheme:dark){:root{--bg:#141817;--card:#1d2321;--ink:#eef1ef;--muted:#a3aeaa;--line:#323a37;--accent:#5fc3a5;--accent2:#f08a70;--soft:#1f2c28;--warn:#3a2f1e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:880px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.9rem;line-height:1.2;margin:.2em 0 .3em}
+h2{font-size:1.3rem;margin:2em 0 .5em}
+p.lead{color:var(--muted);margin:0 0 1.2em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:6px 4px;text-align:left;border-bottom:1px solid var(--line);font-size:.95rem}
+th{font-weight:600;color:var(--muted);font-size:.85rem}
+input,select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;min-width:0}
+td.x{width:36px}
+button{font:inherit;border:0;border-radius:8px;padding:9px 14px;cursor:pointer}
+.btn{background:var(--accent);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600}
+.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
+.del{background:transparent;color:var(--muted);padding:6px 8px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-top:12px}
+.row label{flex:1 1 200px;font-size:.9rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.res h3{margin:0 0 6px;font-size:1.05rem}
+.big{font-size:1.6rem;font-weight:700}
+.muted{color:var(--muted);font-size:.9rem}
+.win{outline:2px solid var(--accent)}
+.note{background:var(--warn);border-radius:8px;padding:10px 12px;margin-top:12px;font-size:.92rem}
+.cta{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:24px}
+.cta a.btn{display:inline-block;text-decoration:none;margin-top:8px}
+ol.order{margin:.3em 0 0;padding-left:1.2em}
+a{color:var(--accent)}
+footer{margin-top:40px;color:var(--muted);font-size:.85rem}
+@media (max-width:640px){.grid{grid-template-columns:1fr}.debts thead{display:none}.debts tr{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}.debts td{border:0;padding:0}.debts td.name{grid-column:1/3}.debts td.x{width:auto;align-self:end}.debts td[data-label]::before{content:attr(data-label);display:block;font-size:.78rem;color:var(--muted);margin-bottom:2px}}
+</style>
+</head>
+<body>
+<main>
+<p class="muted"><a href="../">&larr; Debt snowball vs avalanche calculator</a></p>
+<h1>Free Monthly Budget Spreadsheet (Excel &amp; Google Sheets)</h1>
+<p class="lead">A simple one-month budget you can fill in about 5 minutes. Type your income and what you plan to spend, then log what you actually spent. The sheet shows what is left in each category, flags overspending in red and works out your savings rate.</p>
+<p><img src="../assets/cover.png" alt="Free monthly budget spreadsheet: planned vs actual with savings rate and chart" width="1280" height="720" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line)"></p>
+<div class="cta">
+<strong>Download the free template</strong>
+<p style="margin:.4em 0 0">One .xlsx file. Works in Excel and Google Sheets. Enter $0 at checkout (pay what you want).</p>
+<a class="btn" href="https://jihyunan.gumroad.com/l/free-budget-mini?utm_source=free-budget-page">Get the free spreadsheet</a>
+</div>
+<h2>What is inside</h2>
+<ul>
+<li>Income: salary, side income and other, planned vs actual</li>
+<li>12 expense categories you can rename: rent, utilities, groceries, transport, insurance, phone, debt payments, eating out, shopping, health, subscriptions, savings</li>
+<li>"Left" and "Used %" for each category, with over-budget categories in red</li>
+<li>Summary: money left over, savings rate and number of categories over budget</li>
+<li>Bar chart of planned vs actual</li>
+</ul>
+<h2>How to set up a monthly budget in 5 minutes</h2>
+<ol>
+<li><b>Write your take-home income</b> for the month, not your salary before tax.</li>
+<li><b>Fill in fixed costs first</b>: rent, utilities, insurance, phone, minimum debt payments.</li>
+<li><b>Set a savings amount</b> before spending money. Even a small fixed amount builds the habit.</li>
+<li><b>Split what is left</b> across groceries, transport, eating out and shopping.</li>
+<li><b>Log actual spending</b> once a week. Categories that turn red are where to cut next month.</li>
+</ol>
+<p>A common starting point is the 50/30/20 rule: about 50% needs, 30% wants and 20% savings and extra debt payments. Adjust it to your situation.</p>
+<h2>Paying off debt too?</h2>
+<p>Put your minimum payments in "Debt payments", then see when you could be debt free with the free <a href="../">snowball vs avalanche calculator</a> or the <a href="../loan-payoff/">loan payoff calculator</a>. If you want all 12 months, a 1,500-row expense log, a yearly dashboard and a payoff plan for up to 10 debts, there is a <a href="https://jihyunan.gumroad.com/l/budget-sheet?utm_source=free-budget-page">full 2027 Budget &amp; Debt Payoff Spreadsheet</a>.</p>
+<p>Building your own? See <a href="../debt-snowball-spreadsheet/">how to set up a debt payoff spreadsheet</a>.</p>
+<footer>Estimates only, not financial advice. Made by Brie Lab. This site may show Google ads. <a href="/privacy.html">Privacy</a></footer>
+</main>
+</body>
+</html>
