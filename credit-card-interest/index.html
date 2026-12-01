@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-3460345178700798">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3460345178700798" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credit Card Interest Calculator: Monthly Interest Charge and Daily Rate</title>
+<meta name="description" content="Free credit card interest calculator. See how much interest your balance costs per month, per day and per year at your APR, and how much paying it down saves.">
+<link rel="canonical" href="https://yeogreenji.github.io/debt-payoff-calculator/credit-card-interest/">
+<meta property="og:image" content="https://yeogreenji.github.io/debt-payoff-calculator/preview.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How is credit card interest calculated?","acceptedAnswer":{"@type":"Answer","text":"Most issuers divide the APR by 365 to get a daily rate, apply it to your average daily balance, and add it up over the billing cycle. A quick estimate is balance times APR divided by 12."}},
+{"@type":"Question","name":"How much interest is charged on $5,000 at 24.99% APR?","acceptedAnswer":{"@type":"Answer","text":"About $104 a month, or roughly $3.42 a day, if the balance stays the same."}}
+]}
+</script>
+<style>
+:root{--bg:#faf8f4;--card:#fff;--ink:#1d2321;--muted:#5d6763;--line:#e3ded5;--accent:#1f6f5c;--accent2:#c8553d;--soft:#eef5f2;--warn:#fff4e5}
+@media (prefers-color-scheme:dark){:root{--bg:#141817;--card:#1d2321;--ink:#eef1ef;--muted:#a3aeaa;--line:#323a37;--accent:#5fc3a5;--accent2:#f08a70;--soft:#1f2c28;--warn:#3a2f1e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:880px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.9rem;line-height:1.2;margin:.2em 0 .3em}
+h2{font-size:1.3rem;margin:2em 0 .5em}
+p.lead{color:var(--muted);margin:0 0 1.2em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:6px 4px;text-align:left;border-bottom:1px solid var(--line);font-size:.95rem}
+th{font-weight:600;color:var(--muted);font-size:.85rem}
+input,select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;min-width:0}
+td.x{width:36px}
+button{font:inherit;border:0;border-radius:8px;padding:9px 14px;cursor:pointer}
+.btn{background:var(--accent);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600}
+.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
+.del{background:transparent;color:var(--muted);padding:6px 8px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-top:12px}
+.row label{flex:1 1 200px;font-size:.9rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.res h3{margin:0 0 6px;font-size:1.05rem}
+.big{font-size:1.6rem;font-weight:700}
+.muted{color:var(--muted);font-size:.9rem}
+.win{outline:2px solid var(--accent)}
+.note{background:var(--warn);border-radius:8px;padding:10px 12px;margin-top:12px;font-size:.92rem}
+.cta{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:24px}
+.cta a.btn{display:inline-block;text-decoration:none;margin-top:8px}
+ol.order{margin:.3em 0 0;padding-left:1.2em}
+a{color:var(--accent)}
+footer{margin-top:40px;color:var(--muted);font-size:.85rem}
+@media (max-width:640px){.grid{grid-template-columns:1fr}.debts thead{display:none}.debts tr{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}.debts td{border:0;padding:0}.debts td.name{grid-column:1/3}.debts td.x{width:auto;align-self:end}.debts td[data-label]::before{content:attr(data-label);display:block;font-size:.78rem;color:var(--muted);margin-bottom:2px}}
+</style>
+</head>
+<body>
+<main>
+<p class="muted"><a href="../">&larr; Debt snowball vs avalanche calculator</a></p>
+<h1>Credit Card Interest Calculator</h1>
+<p class="lead">How much is your card balance costing you? Enter the balance and APR to see the interest charge per month, per day and per year.</p>
+<div class="card">
+<div class="row" style="margin-top:0">
+<label>Card balance ($)<input id="b" type="number" min="0" step="1" inputmode="decimal" value="5000"></label>
+<label>APR (%)<input id="r" type="number" min="0" step="0.01" inputmode="decimal" value="24.99"></label>
+<label>Days in billing cycle<input id="d" type="number" min="1" step="1" inputmode="numeric" value="30"></label>
+<button class="btn" id="go" type="button">Calculate</button>
+</div>
+</div>
+<div class="grid" id="res" hidden><div class="card res" id="a"></div><div class="card res" id="c"></div></div>
+<p class="muted" id="diff"></p>
+<div class="cta">
+<strong>Stop paying for the balance</strong>
+<p style="margin:.4em 0 0">See your payoff date with the <a href="../credit-card-payoff/">credit card payoff calculator</a>, or plan every card and loan month by month next to your budget in the <b>2027 Budget &amp; Debt Payoff Spreadsheet</b> (Google Sheets + Excel, includes a printable PDF planner).</p>
+<a class="btn" href="https://jihyunan.gumroad.com/l/budget-sheet?utm_source=cc-interest">Get the spreadsheet</a>
+</div>
+<h2>How card interest works</h2>
+<ul>
+<li><b>Daily rate</b> = APR &divide; 365. At 24.99% that is about 0.0685% a day.</li>
+<li>Interest is charged on your <b>average daily balance</b> over the billing cycle, so paying early in the cycle lowers it.</li>
+<li>Pay the full statement balance by the due date and most cards charge no interest on purchases (the grace period).</li>
+</ul>
+<nav class="related"><h2>All calculators and guides</h2><p><a href="../">Snowball vs avalanche calculator</a> · <a href="../credit-card-payoff/">Credit card payoff</a> · <a href="../credit-card-minimum-payment/">Credit card minimum payment</a> · <a href="../loan-payoff/">Loan payoff</a> · <a href="../student-loan-payoff/">Student loan payoff</a> · <a href="../car-loan-payoff/">Car loan payoff</a> · <a href="../mortgage-payoff/">Mortgage payoff</a> · <a href="../debt-to-income-ratio/">Debt-to-income ratio</a> · <a href="../budget-50-30-20/">50/30/20 budget</a> · <a href="../emergency-fund/">Emergency fund</a> · <a href="../savings-goal/">Savings goal</a> · <a href="../free-budget-spreadsheet/">Free budget spreadsheet</a> · <a href="../debt-snowball-spreadsheet/">Debt snowball spreadsheet guide</a> · <a href="../snowball-vs-avalanche/">Snowball vs avalanche example</a> · <a href="../pay-off-10000-credit-card-debt/">Paying off $10,000 card debt</a> · <a href="../balance-transfer/">Balance transfer</a> · <b>Credit card interest</b></p></nav>
+<footer>Estimates only, not financial advice. Issuers calculate interest differently. Made by Brie Lab. Your numbers stay in your browser; this site may show Google ads. <a href="/privacy.html">Privacy</a></footer>
+</main>
+<script>
+const fmt=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const g=id=>Math.max(0,+document.getElementById(id).value||0);
+function run(){const b=g('b'),r=g('r'),d=Math.max(1,Math.round(g('d')));const res=document.getElementById('res'),diff=document.getElementById('diff');
+if(!(b>0)){res.hidden=true;diff.textContent='Enter a balance above 0.';return;}res.hidden=false;
+const day=b*r/100/365,cyc=day*d,yr=b*r/100;
+document.getElementById('a').innerHTML=`<h3>Interest this cycle</h3><div class="big">${fmt(cyc)}</div><div class="muted">${d} days at ${fmt(day)} a day</div>`;
+document.getElementById('c').innerHTML=`<h3>Over a year</h3><div class="big">${fmt(yr)}</div><div class="muted">if the balance stayed at ${fmt(b)}</div>`;
+diff.textContent=`Every $1,000 you pay down saves about ${fmt(1000*r/100/12)} a month in interest.`;}
+document.getElementById('go').onclick=run;run();
+</script>
+</body>
+</html>
