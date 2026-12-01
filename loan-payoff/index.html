@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-3460345178700798">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3460345178700798" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loan Payoff Calculator With Extra Payments (Car, Student, Personal Loans)</title>
+<meta name="description" content="Free loan payoff calculator. See how much time and interest an extra monthly payment saves on a car loan, student loan or personal loan. No sign-up, runs in your browser.">
+<link rel="canonical" href="https://yeogreenji.github.io/debt-payoff-calculator/loan-payoff/">
+<meta property="og:image" content="https://yeogreenji.github.io/debt-payoff-calculator/preview.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Does paying extra on a loan save money?","acceptedAnswer":{"@type":"Answer","text":"Yes, on a standard amortizing loan with no prepayment penalty. Extra principal lowers the balance that interest is charged on, so every later month costs less interest and the loan ends sooner."}},
+{"@type":"Question","name":"Is this accurate for my car or student loan?","acceptedAnswer":{"@type":"Answer","text":"It uses monthly interest of APR/12 on the remaining balance. Lenders that charge daily simple interest or fees will differ slightly. Check with your lender that extra payments go to principal."}}
+]}
+</script>
+<style>
+:root{--bg:#faf8f4;--card:#fff;--ink:#1d2321;--muted:#5d6763;--line:#e3ded5;--accent:#1f6f5c;--accent2:#c8553d;--soft:#eef5f2;--warn:#fff4e5}
+@media (prefers-color-scheme:dark){:root{--bg:#141817;--card:#1d2321;--ink:#eef1ef;--muted:#a3aeaa;--line:#323a37;--accent:#5fc3a5;--accent2:#f08a70;--soft:#1f2c28;--warn:#3a2f1e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:880px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.9rem;line-height:1.2;margin:.2em 0 .3em}
+h2{font-size:1.3rem;margin:2em 0 .5em}
+p.lead{color:var(--muted);margin:0 0 1.2em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:6px 4px;text-align:left;border-bottom:1px solid var(--line);font-size:.95rem}
+th{font-weight:600;color:var(--muted);font-size:.85rem}
+input,select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;min-width:0}
+td.x{width:36px}
+button{font:inherit;border:0;border-radius:8px;padding:9px 14px;cursor:pointer}
+.btn{background:var(--accent);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600}
+.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
+.del{background:transparent;color:var(--muted);padding:6px 8px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-top:12px}
+.row label{flex:1 1 200px;font-size:.9rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.res h3{margin:0 0 6px;font-size:1.05rem}
+.big{font-size:1.6rem;font-weight:700}
+.muted{color:var(--muted);font-size:.9rem}
+.win{outline:2px solid var(--accent)}
+.note{background:var(--warn);border-radius:8px;padding:10px 12px;margin-top:12px;font-size:.92rem}
+.cta{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:24px}
+.cta a.btn{display:inline-block;text-decoration:none;margin-top:8px}
+ol.order{margin:.3em 0 0;padding-left:1.2em}
+a{color:var(--accent)}
+footer{margin-top:40px;color:var(--muted);font-size:.85rem}
+@media (max-width:640px){.grid{grid-template-columns:1fr}.debts thead{display:none}.debts tr{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}.debts td{border:0;padding:0}.debts td.name{grid-column:1/3}.debts td.x{width:auto;align-self:end}.debts td[data-label]::before{content:attr(data-label);display:block;font-size:.78rem;color:var(--muted);margin-bottom:2px}}
+</style>
+
+</head>
+<body>
+<main>
+<p class="muted"><a href="../">← Debt snowball vs avalanche calculator</a></p>
+<h1>Loan Payoff Calculator With Extra Payments</h1>
+<p class="lead">For car loans, student loans and personal loans. Enter what you owe and your monthly payment, then see how much an extra payment each month shortens the loan and cuts the interest.</p>
+<div class="card">
+<div class="row" style="margin-top:0">
+<label>Loan balance ($)<input id="b" type="number" min="0" step="0.01" inputmode="decimal" value="18000"></label>
+<label>APR (%)<input id="r" type="number" min="0" step="0.01" inputmode="decimal" value="6.8"></label>
+<label>Monthly payment ($)<input id="p" type="number" min="0" step="1" inputmode="decimal" value="350"></label>
+<label>Extra per month ($)<input id="x" type="number" min="0" step="1" inputmode="decimal" value="100"></label>
+<button class="btn" id="go" type="button">Calculate</button>
+</div>
+<div id="msg" class="note" hidden></div>
+</div>
+<div class="grid" id="res" hidden>
+<div class="card res" id="now"></div>
+<div class="card res win" id="more"></div>
+</div>
+<p class="muted" id="diff"></p>
+<div class="cta">
+<strong>Paying off more than one loan or card?</strong>
+<p style="margin:.4em 0 0">Plan them together with the free <a href="../">snowball vs avalanche calculator</a>, or track everything month by month in the <b>2027 Budget &amp; Debt Payoff Spreadsheet</b> (Google Sheets + Excel, up to 10 debts, monthly budget and expense tracker). One-time $9.99.</p>
+<a class="btn" href="https://jihyunan.gumroad.com/l/budget-sheet?utm_source=loan-calculator">Get the spreadsheet</a>
+</div>
+<h2>Before you pay extra</h2>
+<ul>
+<li>Ask your lender to apply extra payments to <b>principal</b>, not to next month's payment.</li>
+<li>Check your contract for a prepayment penalty.</li>
+<li>Pay higher-APR debt first. A credit card at 25% usually beats a car loan at 6% for your extra dollars; see the <a href="../credit-card-payoff/">credit card payoff calculator</a>.</li>
+</ul>
+<h2>How it is calculated</h2>
+<p>Each month the balance grows by APR ÷ 12, then the payment (plus any extra) is subtracted, until the balance reaches zero. Results are estimates.</p>
+<p>Building your own tracker? <a href="../debt-snowball-spreadsheet/">How to set up a debt payoff spreadsheet</a>.</p>
+<footer>Estimates only, not financial advice. Made by Brie Lab. Your numbers stay in your browser; this site may show Google ads. <a href="/privacy.html">Privacy</a></footer>
+</main>
+<script src="../calc.js"></script>
+<script>
+const fmt=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function when(m){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+m);return d.toLocaleDateString('en-US',{month:'long',year:'numeric'});}
+const yrs=m=>m>=12?`${Math.floor(m/12)} yr ${m%12} mo`:`${m} mo`;
+function card(el,t,s){el.innerHTML=`<h3>${t}</h3><div class="big">${when(s.months)}</div><div class="muted">${s.months} months (${yrs(s.months)}) · interest ${fmt(s.interest)} · total paid ${fmt(s.paid)}</div>`;}
+function run(){const b=+document.getElementById('b').value,r=+document.getElementById('r').value,p=+document.getElementById('p').value,x=Math.max(0,+document.getElementById('x').value||0);
+const msg=document.getElementById('msg'),res=document.getElementById('res'),diff=document.getElementById('diff');
+const one=pay=>DebtCalc.simulate([{name:'Loan',balance:b,apr:r,min:pay}],pay,'avalanche');
+const fail=t=>{msg.textContent=t;msg.hidden=false;res.hidden=true;diff.textContent='';};
+if(!(b>0))return fail('Enter a loan balance above 0.');
+const v=DebtCalc.validate([{name:'loan',balance:b,apr:r,min:p}],p);if(v)return fail(v);
+const a=one(p);if(a.error)return fail('This payment does not cover the monthly interest ('+fmt(b*r/1200)+'), so the balance never goes down.');
+const c=one(p+x);msg.hidden=true;res.hidden=false;
+card(document.getElementById('now'),'Current payment '+fmt(p),a);
+card(document.getElementById('more'),'With '+fmt(x)+' extra',c);
+diff.textContent=x>0?`Paying ${fmt(x)} more each month saves ${fmt(a.interest-c.interest)} in interest and finishes ${a.months-c.months} month(s) sooner.`:'Add an extra amount to compare.';}
+document.getElementById('go').onclick=run;run();
+</script>
+</body>
+</html>
