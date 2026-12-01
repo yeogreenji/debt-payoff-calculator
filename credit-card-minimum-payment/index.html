@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-3460345178700798">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3460345178700798" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credit Card Minimum Payment Calculator: How Long Paying the Minimum Takes</title>
+<meta name="description" content="Free credit card minimum payment calculator. See how many years and how much interest paying only the minimum costs, compared with a fixed monthly payment.">
+<link rel="canonical" href="https://yeogreenji.github.io/debt-payoff-calculator/credit-card-minimum-payment/">
+<meta property="og:image" content="https://yeogreenji.github.io/debt-payoff-calculator/preview.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How is a credit card minimum payment calculated?","acceptedAnswer":{"@type":"Answer","text":"Many US issuers use about 1% of the balance plus that month's interest and fees, with a floor such as $25 or $35. Others use a flat 2% to 3%. Check your card agreement."}},
+{"@type":"Question","name":"How long does it take to pay off $5,000 paying the minimum?","acceptedAnswer":{"@type":"Answer","text":"At 22.99% APR with a minimum of 1% plus interest and a $25 floor, it takes many years. The calculator above shows the exact months and interest, and how much a fixed payment saves."}}
+]}
+</script>
+<style>
+:root{--bg:#faf8f4;--card:#fff;--ink:#1d2321;--muted:#5d6763;--line:#e3ded5;--accent:#1f6f5c;--accent2:#c8553d;--soft:#eef5f2;--warn:#fff4e5}
+@media (prefers-color-scheme:dark){:root{--bg:#141817;--card:#1d2321;--ink:#eef1ef;--muted:#a3aeaa;--line:#323a37;--accent:#5fc3a5;--accent2:#f08a70;--soft:#1f2c28;--warn:#3a2f1e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:880px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.9rem;line-height:1.2;margin:.2em 0 .3em}
+h2{font-size:1.3rem;margin:2em 0 .5em}
+p.lead{color:var(--muted);margin:0 0 1.2em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:6px 4px;text-align:left;border-bottom:1px solid var(--line);font-size:.95rem}
+th{font-weight:600;color:var(--muted);font-size:.85rem}
+input,select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;min-width:0}
+td.x{width:36px}
+button{font:inherit;border:0;border-radius:8px;padding:9px 14px;cursor:pointer}
+.btn{background:var(--accent);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600}
+.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
+.del{background:transparent;color:var(--muted);padding:6px 8px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-top:12px}
+.row label{flex:1 1 200px;font-size:.9rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.res h3{margin:0 0 6px;font-size:1.05rem}
+.big{font-size:1.6rem;font-weight:700}
+.muted{color:var(--muted);font-size:.9rem}
+.win{outline:2px solid var(--accent)}
+.note{background:var(--warn);border-radius:8px;padding:10px 12px;margin-top:12px;font-size:.92rem}
+.cta{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:24px}
+.cta a.btn{display:inline-block;text-decoration:none;margin-top:8px}
+ol.order{margin:.3em 0 0;padding-left:1.2em}
+a{color:var(--accent)}
+footer{margin-top:40px;color:var(--muted);font-size:.85rem}
+@media (max-width:640px){.grid{grid-template-columns:1fr}.debts thead{display:none}.debts tr{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}.debts td{border:0;padding:0}.debts td.name{grid-column:1/3}.debts td.x{width:auto;align-self:end}.debts td[data-label]::before{content:attr(data-label);display:block;font-size:.78rem;color:var(--muted);margin-bottom:2px}}
+</style>
+</head>
+<body>
+<main>
+<p class="muted"><a href="../">&larr; Debt snowball vs avalanche calculator</a></p>
+<h1>Credit Card Minimum Payment Calculator</h1>
+<p class="lead">How long does it take to pay off a credit card if you only pay the minimum? Many issuers set the minimum at about 1% of the balance plus that month's interest, with a floor such as $25. Compare that with a fixed payment.</p>
+<div class="card">
+<div class="row" style="margin-top:0">
+<label>Card balance ($)<input id="b" type="number" min="0" step="1" inputmode="decimal" value="5000"></label>
+<label>APR (%)<input id="r" type="number" min="0" step="0.01" inputmode="decimal" value="22.99"></label>
+<label>Minimum: % of balance + interest<input id="pct" type="number" min="0.5" step="0.5" inputmode="decimal" value="1"></label>
+<label>Minimum floor ($)<input id="fl" type="number" min="0" step="1" inputmode="decimal" value="25"></label>
+<label>Fixed payment to compare ($)<input id="fx" type="number" min="0" step="1" inputmode="decimal" value="200"></label>
+<button class="btn" id="go" type="button">Calculate</button>
+</div>
+<div id="msg" class="note" hidden></div>
+</div>
+<div class="grid" id="res" hidden><div class="card res" id="a"></div><div class="card res win" id="c"></div></div>
+<p class="muted" id="diff"></p>
+<div class="cta">
+<strong>Get off the minimum-payment treadmill</strong>
+<p style="margin:.4em 0 0">Set a fixed payment and track it with the free <a href="../">snowball vs avalanche calculator</a>, or plan every card and loan month by month in the <b>2027 Budget &amp; Debt Payoff Spreadsheet</b> (Google Sheets + Excel, up to 10 debts, includes a printable PDF planner).</p>
+<a class="btn" href="https://jihyunan.gumroad.com/l/budget-sheet?utm_source=min-payment">Get the spreadsheet</a>
+</div>
+<h2>Why minimum payments take so long</h2>
+<p>The minimum shrinks as the balance shrinks, so you pay less and less principal each month. A fixed payment keeps the same amount working against the balance, which is why it finishes years sooner. Your statement also shows a "minimum payment warning" with your issuer's own estimate.</p>
+<p>Related: <a href="../credit-card-payoff/">credit card payoff calculator</a> · <a href="../pay-off-10000-credit-card-debt/">paying off $10,000 in card debt</a> · <a href="../budget-50-30-20/">find extra money with 50/30/20</a></p>
+<footer>Estimates only, not financial advice. Made by Brie Lab. Your numbers stay in your browser; this site may show Google ads. <a href="/privacy.html">Privacy</a></footer>
+</main>
+<script>
+const fmt=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const r2=x=>Math.round(x*100)/100;const yrs=m=>m>=12?`${Math.floor(m/12)} yr ${m%12} mo`:`${m} mo`;
+const g=id=>Math.max(0,+document.getElementById(id).value||0);
+function sim(b,apr,payFn){let m=0,interest=0;while(b>0.005){m++;if(m>1200)return null;const i=r2(b*apr/1200);b=r2(b+i);interest+=i;const p=Math.min(b,payFn(b,i));if(p<=i&&p<b)return null;b=r2(b-p);}return{m,interest:r2(interest)};}
+function run(){const b=g('b'),apr=g('r'),pct=g('pct'),fl=g('fl'),fx=g('fx');const msg=document.getElementById('msg'),res=document.getElementById('res'),diff=document.getElementById('diff');
+if(!(b>0)){msg.textContent='Enter a balance above 0.';msg.hidden=false;res.hidden=true;diff.textContent='';return;}
+const mn=sim(b,apr,(bal,i)=>Math.max(fl,r2(bal*pct/100+i)));const f=fx>0?sim(b,apr,()=>fx):null;msg.hidden=true;res.hidden=false;
+document.getElementById('a').innerHTML=mn?`<h3>Minimum payments only</h3><div class="big">${yrs(mn.m)}</div><div class="muted">${mn.m} months · interest ${fmt(mn.interest)} · first payment ${fmt(Math.max(fl,r2(b*pct/100+r2(b*apr/1200))))}</div>`:'<h3>Minimum payments only</h3><div class="muted">This minimum never pays the card off. Raise the percentage or floor.</div>';
+document.getElementById('c').innerHTML=f?`<h3>Fixed ${fmt(fx)} a month</h3><div class="big">${yrs(f.m)}</div><div class="muted">${f.m} months · interest ${fmt(f.interest)}</div>`:`<h3>Fixed payment</h3><div class="muted">${fx>0?'This payment does not cover the monthly interest ('+fmt(r2(b*apr/1200))+').':'Enter a fixed payment to compare.'}</div>`;
+diff.textContent=(mn&&f)?`A fixed ${fmt(fx)} saves ${fmt(mn.interest-f.interest)} in interest and finishes ${mn.m-f.m} months sooner than minimums.`:'';}
+document.getElementById('go').onclick=run;run();
+</script>
+</body>
+</html>
