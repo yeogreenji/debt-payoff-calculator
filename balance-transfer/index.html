@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-3460345178700798">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3460345178700798" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balance Transfer Calculator: Is a 0% Card Worth the Fee?</title>
+<meta name="description" content="Free balance transfer calculator. Compare keeping your card with moving the balance to a 0% intro APR offer, including the transfer fee and the rate after the promo ends.">
+<link rel="canonical" href="https://yeogreenji.github.io/debt-payoff-calculator/balance-transfer/">
+<meta property="og:image" content="https://yeogreenji.github.io/debt-payoff-calculator/preview.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is a balance transfer worth it?","acceptedAnswer":{"@type":"Answer","text":"Usually when you can pay off most of the balance during the 0% period and the fee (often 3% to 5%) is less than the interest you would otherwise pay. The calculator compares both in dollars."}},
+{"@type":"Question","name":"What happens when the 0% period ends?","acceptedAnswer":{"@type":"Answer","text":"Any balance left starts charging the card's regular APR. Plan a payment that clears the balance before the promo ends; the calculator shows that amount."}}
+]}
+</script>
+<style>
+:root{--bg:#faf8f4;--card:#fff;--ink:#1d2321;--muted:#5d6763;--line:#e3ded5;--accent:#1f6f5c;--accent2:#c8553d;--soft:#eef5f2;--warn:#fff4e5}
+@media (prefers-color-scheme:dark){:root{--bg:#141817;--card:#1d2321;--ink:#eef1ef;--muted:#a3aeaa;--line:#323a37;--accent:#5fc3a5;--accent2:#f08a70;--soft:#1f2c28;--warn:#3a2f1e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:880px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.9rem;line-height:1.2;margin:.2em 0 .3em}
+h2{font-size:1.3rem;margin:2em 0 .5em}
+p.lead{color:var(--muted);margin:0 0 1.2em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:6px 4px;text-align:left;border-bottom:1px solid var(--line);font-size:.95rem}
+th{font-weight:600;color:var(--muted);font-size:.85rem}
+input,select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;min-width:0}
+td.x{width:36px}
+button{font:inherit;border:0;border-radius:8px;padding:9px 14px;cursor:pointer}
+.btn{background:var(--accent);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600}
+.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
+.del{background:transparent;color:var(--muted);padding:6px 8px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-top:12px}
+.row label{flex:1 1 200px;font-size:.9rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.res h3{margin:0 0 6px;font-size:1.05rem}
+.big{font-size:1.6rem;font-weight:700}
+.muted{color:var(--muted);font-size:.9rem}
+.win{outline:2px solid var(--accent)}
+.note{background:var(--warn);border-radius:8px;padding:10px 12px;margin-top:12px;font-size:.92rem}
+.cta{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:24px}
+.cta a.btn{display:inline-block;text-decoration:none;margin-top:8px}
+ol.order{margin:.3em 0 0;padding-left:1.2em}
+a{color:var(--accent)}
+footer{margin-top:40px;color:var(--muted);font-size:.85rem}
+@media (max-width:640px){.grid{grid-template-columns:1fr}.debts thead{display:none}.debts tr{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}.debts td{border:0;padding:0}.debts td.name{grid-column:1/3}.debts td.x{width:auto;align-self:end}.debts td[data-label]::before{content:attr(data-label);display:block;font-size:.78rem;color:var(--muted);margin-bottom:2px}}
+</style>
+</head>
+<body>
+<main>
+<p class="muted"><a href="../">&larr; Debt snowball vs avalanche calculator</a></p>
+<h1>Balance Transfer Calculator</h1>
+<p class="lead">Is moving your card balance to a 0% intro APR offer worth the transfer fee? Compare staying put with transferring, using the same monthly payment.</p>
+<div class="card">
+<div class="row" style="margin-top:0">
+<label>Card balance ($)<input id="b" type="number" min="0" step="1" inputmode="decimal" value="6000"></label>
+<label>Current APR (%)<input id="r" type="number" min="0" step="0.01" inputmode="decimal" value="24.99"></label>
+<label>Monthly payment ($)<input id="p" type="number" min="0" step="1" inputmode="decimal" value="300"></label>
+<label>Transfer fee (%)<input id="fee" type="number" min="0" step="0.5" inputmode="decimal" value="3"></label>
+<label>Intro APR (%)<input id="ir" type="number" min="0" step="0.01" inputmode="decimal" value="0"></label>
+<label>Intro period (months)<input id="im" type="number" min="0" step="1" inputmode="numeric" value="18"></label>
+<label>APR after intro (%)<input id="ar" type="number" min="0" step="0.01" inputmode="decimal" value="23.99"></label>
+<button class="btn" id="go" type="button">Calculate</button>
+</div>
+<div id="msg" class="note" hidden></div>
+</div>
+<div class="grid" id="res" hidden><div class="card res" id="a"></div><div class="card res win" id="c"></div></div>
+<p class="muted" id="diff"></p>
+<div class="cta">
+<strong>Make the 0% months count</strong>
+<p style="margin:.4em 0 0">Track the payoff month by month so the balance is gone before the promo ends. The <b>2027 Budget &amp; Debt Payoff Spreadsheet</b> (Google Sheets + Excel) plans up to 10 debts next to your monthly budget and includes a printable PDF planner.</p>
+<a class="btn" href="https://jihyunan.gumroad.com/l/budget-sheet?utm_source=balance-transfer">Get the spreadsheet</a>
+</div>
+<h2>Before you transfer</h2>
+<ul>
+<li>The fee is added to the new balance on day one. A 3% fee on $6,000 is $180.</li>
+<li>New purchases on the transfer card may not get the 0% rate. Keep spending off it.</li>
+<li>A late payment can end the promo rate early.</li>
+<li>Approval and the credit limit decide how much you can actually move.</li>
+</ul>
+<nav class="related"><h2>All calculators and guides</h2><p><a href="../">Snowball vs avalanche calculator</a> · <a href="../credit-card-payoff/">Credit card payoff</a> · <a href="../credit-card-minimum-payment/">Credit card minimum payment</a> · <a href="../loan-payoff/">Loan payoff</a> · <a href="../student-loan-payoff/">Student loan payoff</a> · <a href="../car-loan-payoff/">Car loan payoff</a> · <a href="../mortgage-payoff/">Mortgage payoff</a> · <a href="../debt-to-income-ratio/">Debt-to-income ratio</a> · <a href="../budget-50-30-20/">50/30/20 budget</a> · <a href="../emergency-fund/">Emergency fund</a> · <a href="../savings-goal/">Savings goal</a> · <a href="../free-budget-spreadsheet/">Free budget spreadsheet</a> · <a href="../debt-snowball-spreadsheet/">Debt snowball spreadsheet guide</a> · <a href="../snowball-vs-avalanche/">Snowball vs avalanche example</a> · <a href="../pay-off-10000-credit-card-debt/">Paying off $10,000 card debt</a> · <b>Balance transfer</b></p></nav>
+<footer>Estimates only, not financial advice. Offers and terms vary by issuer. Made by Brie Lab. Your numbers stay in your browser; this site may show Google ads. <a href="/privacy.html">Privacy</a></footer>
+</main>
+<script>
+const fmt=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const r2=x=>Math.round(x*100)/100;const g=id=>Math.max(0,+document.getElementById(id).value||0);
+const yrs=m=>m>=12?`${Math.floor(m/12)} yr ${m%12} mo`:`${m} mo`;
+function sim(b,pay,rateAt){let m=0,interest=0;while(b>0.005){m++;if(m>1200)return null;const i=r2(b*rateAt(m)/1200);b=r2(b+i);interest+=i;if(pay<=i&&pay<b)return null;b=r2(b-Math.min(b,pay));}return{m,interest:r2(interest)};}
+function run(){const b=g('b'),r=g('r'),p=g('p'),fee=g('fee'),ir=g('ir'),im=Math.round(g('im')),ar=g('ar');const msg=document.getElementById('msg'),res=document.getElementById('res'),diff=document.getElementById('diff');
+if(!(b>0)||!(p>0)){msg.textContent='Enter a balance and a monthly payment above 0.';msg.hidden=false;res.hidden=true;diff.textContent='';return;}
+const stay=sim(b,p,()=>r);const feeAmt=r2(b*fee/100);const tr=sim(b+feeAmt,p,m=>m<=im?ir:ar);msg.hidden=true;res.hidden=false;
+document.getElementById('a').innerHTML=stay?`<h3>Keep current card</h3><div class="big">${fmt(stay.interest)}</div><div class="muted">interest · paid off in ${yrs(stay.m)}</div>`:'<h3>Keep current card</h3><div class="muted">This payment does not cover the interest.</div>';
+document.getElementById('c').innerHTML=tr?`<h3>Transfer</h3><div class="big">${fmt(tr.interest+feeAmt)}</div><div class="muted">fee ${fmt(feeAmt)} + interest ${fmt(tr.interest)} · paid off in ${yrs(tr.m)}</div>`:'<h3>Transfer</h3><div class="muted">This payment does not cover the interest after the promo.</div>';
+const need=im>0?Math.ceil((b+feeAmt)/im):0;
+let t='';if(stay&&tr){const s=stay.interest-(tr.interest+feeAmt);t=s>0?`Transferring saves about ${fmt(s)}.`:`Transferring costs about ${fmt(-s)} more, so it is not worth it at this payment.`;}
+if(need>0)t+=` To clear the balance before the ${im}-month promo ends, pay about ${fmt(need)} a month.`;diff.textContent=t;}
+document.getElementById('go').onclick=run;run();
+</script>
+</body>
+</html>
