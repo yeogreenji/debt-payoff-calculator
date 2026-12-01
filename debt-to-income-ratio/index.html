@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-3460345178700798">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3460345178700798" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debt-to-Income Ratio Calculator (DTI): Front-End and Back-End</title>
+<meta name="description" content="Free debt-to-income ratio calculator. Enter gross monthly income and monthly debt payments to get your back-end DTI, front-end housing ratio, and how much to pay down to reach 36%.">
+<link rel="canonical" href="https://yeogreenji.github.io/debt-payoff-calculator/debt-to-income-ratio/">
+<meta property="og:image" content="https://yeogreenji.github.io/debt-payoff-calculator/preview.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How is debt-to-income ratio calculated?","acceptedAnswer":{"@type":"Answer","text":"Add up your monthly debt payments (housing, car, student loans, minimum credit card payments, personal loans) and divide by your gross monthly income before tax. Multiply by 100 for a percentage."}},
+{"@type":"Question","name":"What is a good debt-to-income ratio?","acceptedAnswer":{"@type":"Answer","text":"Many lenders prefer a back-end DTI of 36% or less, with housing at about 28% or less. Some mortgage programs allow higher ratios. Requirements vary by lender and loan type."}},
+{"@type":"Question","name":"Do utilities and groceries count in DTI?","acceptedAnswer":{"@type":"Answer","text":"Usually not. DTI counts debt obligations such as rent or mortgage, loan payments and minimum card payments, not everyday living costs."}}
+]}
+</script>
+<style>
+:root{--bg:#faf8f4;--card:#fff;--ink:#1d2321;--muted:#5d6763;--line:#e3ded5;--accent:#1f6f5c;--accent2:#c8553d;--soft:#eef5f2;--warn:#fff4e5}
+@media (prefers-color-scheme:dark){:root{--bg:#141817;--card:#1d2321;--ink:#eef1ef;--muted:#a3aeaa;--line:#323a37;--accent:#5fc3a5;--accent2:#f08a70;--soft:#1f2c28;--warn:#3a2f1e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:880px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.9rem;line-height:1.2;margin:.2em 0 .3em}
+h2{font-size:1.3rem;margin:2em 0 .5em}
+p.lead{color:var(--muted);margin:0 0 1.2em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:6px 4px;text-align:left;border-bottom:1px solid var(--line);font-size:.95rem}
+th{font-weight:600;color:var(--muted);font-size:.85rem}
+input,select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;min-width:0}
+td.x{width:36px}
+button{font:inherit;border:0;border-radius:8px;padding:9px 14px;cursor:pointer}
+.btn{background:var(--accent);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600}
+.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
+.del{background:transparent;color:var(--muted);padding:6px 8px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-top:12px}
+.row label{flex:1 1 200px;font-size:.9rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.res h3{margin:0 0 6px;font-size:1.05rem}
+.big{font-size:1.6rem;font-weight:700}
+.muted{color:var(--muted);font-size:.9rem}
+.win{outline:2px solid var(--accent)}
+.note{background:var(--warn);border-radius:8px;padding:10px 12px;margin-top:12px;font-size:.92rem}
+.cta{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:24px}
+.cta a.btn{display:inline-block;text-decoration:none;margin-top:8px}
+ol.order{margin:.3em 0 0;padding-left:1.2em}
+a{color:var(--accent)}
+footer{margin-top:40px;color:var(--muted);font-size:.85rem}
+@media (max-width:640px){.grid{grid-template-columns:1fr}.debts thead{display:none}.debts tr{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}.debts td{border:0;padding:0}.debts td.name{grid-column:1/3}.debts td.x{width:auto;align-self:end}.debts td[data-label]::before{content:attr(data-label);display:block;font-size:.78rem;color:var(--muted);margin-bottom:2px}}
+</style>
+</head>
+<body>
+<main>
+<p class="muted"><a href="../">&larr; Debt snowball vs avalanche calculator</a></p>
+<h1>Debt-to-Income Ratio Calculator</h1>
+<p class="lead">Find your debt-to-income ratio (DTI), the number lenders check before a mortgage, car loan or personal loan. Use gross monthly income (before tax) and the payments you owe each month.</p>
+<div class="card">
+<div class="row" style="margin-top:0">
+<label>Gross monthly income ($)<input id="inc" type="number" min="0" step="1" inputmode="decimal" value="5000"></label>
+<label>Rent or mortgage ($/mo)<input id="h" type="number" min="0" step="1" inputmode="decimal" value="1400"></label>
+<label>Car loan ($/mo)<input id="car" type="number" min="0" step="1" inputmode="decimal" value="350"></label>
+<label>Student loans ($/mo)<input id="stu" type="number" min="0" step="1" inputmode="decimal" value="250"></label>
+<label>Credit card minimums ($/mo)<input id="cc" type="number" min="0" step="1" inputmode="decimal" value="120"></label>
+<label>Other loans ($/mo)<input id="oth" type="number" min="0" step="1" inputmode="decimal" value="0"></label>
+<button class="btn" id="go" type="button">Calculate</button>
+</div>
+<div id="msg" class="note" hidden></div>
+</div>
+<div class="grid" id="res" hidden>
+<div class="card res" id="back"></div>
+<div class="card res" id="front"></div>
+</div>
+<p class="muted" id="tip"></p>
+<div class="cta">
+<strong>Bring your DTI down month by month</strong>
+<p style="margin:.4em 0 0">Paying off a card or loan removes its payment from your DTI. Plan which debt to clear first with the free <a href="../">snowball vs avalanche calculator</a>, or track every debt and your monthly budget in the <b>2027 Budget &amp; Debt Payoff Spreadsheet</b> (Google Sheets + Excel, up to 10 debts, includes a printable PDF planner).</p>
+<a class="btn" href="https://jihyunan.gumroad.com/l/budget-sheet?utm_source=dti-calculator">Get the spreadsheet</a>
+</div>
+<h2>What the numbers mean</h2>
+<ul>
+<li><b>Back-end DTI</b>: all monthly debt payments &divide; gross monthly income. Many lenders look for 36% or less; some mortgage programs go higher.</li>
+<li><b>Front-end ratio</b>: housing payment alone &divide; gross monthly income. A common guideline is 28% or less.</li>
+<li>DTI does not include groceries, utilities, phone or insurance. It is about debt obligations only.</li>
+</ul>
+<h2>Ways to lower your DTI</h2>
+<ol>
+<li>Pay off the smallest balance to remove a whole monthly payment (debt snowball).</li>
+<li>Avoid new financing before you apply for a mortgage.</li>
+<li>Put extra payments toward the debt with the highest rate to cut interest (debt avalanche). Compare both with the <a href="../">calculator</a>.</li>
+<li>Find room in your budget for those extra payments with the <a href="../budget-50-30-20/">50/30/20 budget calculator</a> or the <a href="../free-budget-spreadsheet/">free monthly budget spreadsheet</a>.</li>
+</ol>
+<footer>Estimates only, not financial or lending advice. Lender rules vary. Made by Brie Lab. Your numbers stay in your browser; this site may show Google ads. <a href="/privacy.html">Privacy</a></footer>
+</main>
+<script>
+const fmt=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:0});
+const g=id=>Math.max(0,+document.getElementById(id).value||0);
+function band(p){return p<=36?['Within the common 36% guideline','var(--accent)']:p<=43?['Above 36%; some lenders accept up to about 43%','var(--accent2)']:['High; many lenders will see this as a risk','var(--accent2)'];}
+function run(){const inc=g('inc'),h=g('h'),debt=h+g('car')+g('stu')+g('cc')+g('oth');const msg=document.getElementById('msg'),res=document.getElementById('res'),tip=document.getElementById('tip');
+if(!(inc>0)){msg.textContent='Enter your gross monthly income.';msg.hidden=false;res.hidden=true;tip.textContent='';return;}
+msg.hidden=true;res.hidden=false;const b=Math.round(debt/inc*1000)/10,f=Math.round(h/inc*1000)/10;const [bt,bc]=band(b);
+document.getElementById('back').innerHTML=`<h3>Back-end DTI</h3><div class="big" style="color:${bc}">${b.toFixed(1)}%</div><div class="muted">${fmt(debt)} of ${fmt(inc)} a month. ${bt}.</div>`;
+document.getElementById('front').innerHTML=`<h3>Front-end (housing)</h3><div class="big" style="color:${f<=28?'var(--accent)':'var(--accent2)'}">${f.toFixed(1)}%</div><div class="muted">${fmt(h)} housing. ${f<=28?'Within the common 28% guideline':'Above the common 28% guideline'}.</div>`;
+const cut=debt-inc*.36;tip.textContent=cut>0?`To reach 36%, monthly debt payments would need to drop by about ${fmt(cut)}, or gross income rise to about ${fmt(debt/.36)}.`:`You have about ${fmt(-cut)} of room under 36%.`;}
+document.getElementById('go').onclick=run;run();
+</script>
+</body>
+</html>
