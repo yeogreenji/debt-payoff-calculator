@@ -78,7 +78,7 @@ footer{margin-top:40px;color:var(--muted);font-size:.85rem}
 <h2>2. Ranking the next target</h2>
 <p>Snowball ranks by the smallest balance that is still above zero. Avalanche ranks by the highest APR. In Google Sheets or Excel the snowball priority for a row can be a COUNTIFS over the other open balances:</p>
 <div class="card"><code style="white-space:pre-wrap;word-break:break-word">=IF(B2&lt;=0, "", COUNTIFS($B$2:$B$11, "&gt;0", $B$2:$B$11, "&lt;"&amp;B2) + 1)</code></div>
-<p class="muted">For avalanche, count open debts with a higher APR instead: <code>COUNTIFS($B$2:$B$11,"&gt;0",$C$2:$C$11,"&gt;"&amp;C2)+1</code>. Ties need a tie-breaker column, or two debts get the same priority.</p>
+<p class="muted">For avalanche, count open debts with a higher APR instead: <code style="word-break:break-all">COUNTIFS($B$2:$B$11,"&gt;0",$C$2:$C$11,"&gt;"&amp;C2)+1</code>. Ties need a tie-breaker column, or two debts get the same priority.</p>
 
 <h2>3. The monthly schedule</h2>
 <p>Each month, for every debt:</p>
