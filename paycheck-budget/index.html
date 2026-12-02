@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-3460345178700798">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3460345178700798" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paycheck Budget Calculator: Which Bills Each Paycheck Covers (Biweekly, Weekly, Semi-Monthly)</title>
+<meta name="description" content="Free paycheck budget calculator. Enter how often you're paid and your bills with due dates. See which bills each paycheck must cover and what is left to spend, for weekly, biweekly, twice-a-month or monthly pay.">
+<link rel="canonical" href="https://yeogreenji.github.io/debt-payoff-calculator/paycheck-budget/">
+<meta property="og:title" content="Paycheck Budget Calculator">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do you budget by paycheck?","acceptedAnswer":{"@type":"Answer","text":"List each bill with its due day. Each paycheck pays the bills that come due before the next payday. What is left after bills and savings is your spending money until then."}},
+{"@type":"Question","name":"Why do some months have three biweekly paychecks?","acceptedAnswer":{"@type":"Answer","text":"Biweekly pay gives 26 paychecks a year, so two months get a third one. Those paychecks usually cover few bills and are a good chance to save or pay extra on debt."}}]}
+</script>
+<style>
+:root{--bg:#faf8f4;--card:#fff;--ink:#1d2321;--muted:#5d6763;--line:#e3ded5;--accent:#1f6f5c;--accent2:#c8553d;--soft:#eef5f2;--warn:#fff4e5}
+@media (prefers-color-scheme:dark){:root{--bg:#141817;--card:#1d2321;--ink:#eef1ef;--muted:#a3aeaa;--line:#323a37;--accent:#5fc3a5;--accent2:#f08a70;--soft:#1f2c28;--warn:#3a2f1e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:880px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.9rem;line-height:1.2;margin:.2em 0 .3em}
+h2{font-size:1.3rem;margin:2em 0 .5em}
+p.lead{color:var(--muted);margin:0 0 1.2em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:6px 4px;text-align:left;border-bottom:1px solid var(--line);font-size:.95rem}
+th{font-weight:600;color:var(--muted);font-size:.85rem}
+input,select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;min-width:0}
+td.x{width:36px}
+button{font:inherit;border:0;border-radius:8px;padding:9px 14px;cursor:pointer}
+.btn{background:var(--accent);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600}
+.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
+.del{background:transparent;color:var(--muted);padding:6px 8px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-top:12px}
+.row label{flex:1 1 200px;font-size:.9rem;color:var(--muted)}
+.x-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.res h3{margin:0 0 6px;font-size:1.05rem}
+.big{font-size:1.6rem;font-weight:700}
+.muted{color:var(--muted);font-size:.9rem}
+.win{outline:2px solid var(--accent)}
+.note{background:var(--warn);border-radius:8px;padding:10px 12px;margin-top:12px;font-size:.92rem}
+.cta{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:24px}
+.cta a.btn{display:inline-block;text-decoration:none;margin-top:8px}
+ol.order{margin:.3em 0 0;padding-left:1.2em}
+a{color:var(--accent)}
+footer{margin-top:40px;color:var(--muted);font-size:.85rem}
+@media (max-width:640px){.x-grid{grid-template-columns:1fr}.debts thead{display:none}.debts tr{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}.debts td{border:0;padding:0}.debts td.name{grid-column:1/3}.debts td.x{width:auto;align-self:end}.debts td[data-label]::before{content:attr(data-label);display:block;font-size:.78rem;color:var(--muted);margin-bottom:2px}}
+</style>
+<style>
+.x-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:420px;margin:12px auto}
+.sq{aspect-ratio:1;border:1.5px solid var(--line);border-radius:4px;background:var(--card)}
+.sq.on{background:var(--accent);border-color:var(--accent)}
+.big{font-size:2.2rem;font-weight:700;color:var(--accent);text-align:center;margin:.2em 0 0}
+.muted{color:var(--muted)}
+.debts td input{padding:6px}
+@media (max-width:640px){.debts td:nth-child(2)::before{content:"Start";display:block;font-size:.75rem;color:var(--muted)}.debts td:nth-child(3)::before{content:"Now";display:block;font-size:.75rem;color:var(--muted)}}
+@media print{body{background:#fff;color:#000}.noprint,nav,ins{display:none!important}.card{border:0}.sq{border-color:#999}.sq.on{background:#2f6b5a!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<style>.neg{color:var(--accent2);font-weight:700}.three{background:var(--soft)}</style>
+</head>
+<body><main>
+<p><a href="../">&larr; Debt payoff calculator</a></p>
+<h1>Paycheck Budget Calculator</h1>
+<p class="lead">Budget one paycheck at a time. Enter how often you get paid and your bills with their due days. The table shows which bills each paycheck has to cover before the next one arrives, and what is left to spend.</p>
+<div class="card">
+<div class="row">
+<label>Pay frequency<select id="freq"><option value="w">Weekly</option><option value="b" selected>Every 2 weeks</option><option value="s">Twice a month (1st &amp; 15th)</option><option value="m">Monthly</option></select></label>
+<label>First payday<input type="date" id="first" value="2027-01-08"></label>
+<label>Take-home per paycheck<input type="number" id="pay" value="1600" min="0"></label>
+<label>Save per paycheck<input type="number" id="save" value="100" min="0"></label>
+</div>
+<h2 style="font-size:1.05rem">Monthly bills</h2>
+<table class="debts"><thead><tr><th>Bill</th><th>Amount</th><th>Due day (1-31)</th><th></th></tr></thead><tbody id="bills"></tbody></table>
+<div class="row"><button class="ghost" id="add">+ Add a bill</button></div>
+</div>
+<h2>Your paychecks</h2>
+<div class="card" style="overflow-x:auto"><table><thead><tr><th>Payday</th><th>Bills due before next payday</th><th>Bills</th><th>Savings</th><th>Left to spend</th></tr></thead><tbody id="out"></tbody></table>
+<p class="muted" id="note" style="font-size:.9rem"></p></div>
+
+<h2>How to read it</h2>
+<p>Each row is one paycheck. A bill belongs to the paycheck that arrives on or before its due date and before the next payday. Red means that paycheck can't cover its bills, so move money from the paycheck before it or ask to move a due date. Shaded rows are the extra "third paycheck" months on a biweekly or weekly schedule.</p>
+
+<div class="card" style="margin-top:24px">
+<h2 style="margin-top:0">Plan the whole year in a spreadsheet</h2>
+<p>The 2027 Budget &amp; Debt Payoff Spreadsheet adds a monthly budget vs actual, a debt snowball or avalanche plan with a 100-square payoff tracker, and savings goals. Google Sheets and Excel.</p>
+<p><a class="btn" href="https://jihyunan.gumroad.com/l/budget-sheet?utm_source=paycheck-page">See the spreadsheet</a></p>
+<p class="muted">Or start with the <a href="https://jihyunan.gumroad.com/l/free-budget-mini?utm_source=paycheck-page">free one-month budget sheet</a>.</p>
+</div>
+<nav class="related"><h2>More calculators</h2><p><a href="../budget-50-30-20/">50/30/20 budget</a> · <a href="../debt-payoff-tracker/">Debt payoff tracker</a> · <a href="../">Snowball vs avalanche</a> · <a href="../emergency-fund/">Emergency fund</a> · <a href="../savings-goal/">Savings goal</a></p></nav>
+<p class="muted" style="font-size:.85rem">Not financial advice. Dates are approximate when a due day doesn't exist in a month (it moves to the month's last day).</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let bills=[["Rent",1100,1],["Phone",45,9],["Subscriptions",30,12],["Car payment",260,15],["Credit card",110,20],["Utilities",140,24],["Insurance",80,28]];
+const money=v=>(v<0?"-":"")+"$"+Math.abs(Math.round(v)).toLocaleString("en-US");
+const D=(y,m,d)=>new Date(Date.UTC(y,m,Math.min(d,new Date(Date.UTC(y,m+1,0)).getUTCDate())));
+function next(dt,f,first){const y=dt.getUTCFullYear(),m=dt.getUTCMonth(),d=dt.getUTCDate();
+ if(f==="w")return new Date(dt.getTime()+7*864e5);if(f==="b")return new Date(dt.getTime()+14*864e5);
+ if(f==="s")return d<15?D(y,m,15):D(y,m+1,1);return D(y,m+1,first.getUTCDate())}
+function startS(dt){const y=dt.getUTCFullYear(),m=dt.getUTCMonth(),d=dt.getUTCDate();return d<=1?D(y,m,1):d<=15?D(y,m,15):D(y,m+1,1)}
+function renderBills(){$("bills").innerHTML=bills.map((b,i)=>`<tr><td><input data-i="${i}" data-k="0" value="${String(b[0]).replace(/"/g,"&quot;")}" placeholder="Bill"></td><td><input type="number" data-i="${i}" data-k="1" value="${b[1]}" placeholder="Amount"></td><td><input type="number" min="1" max="31" data-i="${i}" data-k="2" value="${b[2]}" placeholder="Due day"></td><td class="x"><button class="del" data-del="${i}" aria-label="Remove">&times;</button></td></tr>`).join("");calc()}
+function calc(){const f=$("freq").value,pay=+$("pay").value||0,save=+$("save").value||0;let first=new Date($("first").value+"T00:00:00Z");if(isNaN(first))return;
+ if(f==="s")first=startS(first);const end=D(first.getUTCFullYear()+1,first.getUTCMonth(),first.getUTCDate());
+ let rows=[],a=first,short=0,n=0;const perMonth={};
+ while(a<end&&n<60){const b=next(a,f,first);let due=0,names=[];
+  bills.forEach(([nm,amt,dd])=>{amt=+amt||0;dd=+dd||0;if(!amt||!dd)return;
+   for(let k=0;k<2;k++){const c=D(a.getUTCFullYear(),a.getUTCMonth()+k,dd);if(c>=a&&c<b){due+=amt;names.push(nm)}}});
+  const key=a.getUTCFullYear()+"-"+a.getUTCMonth();perMonth[key]=(perMonth[key]||0)+1;
+  const left=pay-due-save;if(left<0)short++;rows.push({a,due,names,left,key});a=b;n++}
+ $("out").innerHTML=rows.map(r=>`<tr class="${perMonth[r.key]>=3&&f!=="w"||perMonth[r.key]>=5?"three":""}"><td>${r.a.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"})}</td><td>${r.names.join(", ")||"-"}</td><td>${money(r.due)}</td><td>${money(save)}</td><td class="${r.left<0?"neg":""}">${money(r.left)}</td></tr>`).join("");
+ $("note").textContent=`${rows.length} paychecks in the next 12 months. `+(short?`${short} of them can't cover their bills (red).`:"Every paycheck covers its bills.")}
+$("bills").addEventListener("input",e=>{const t=e.target;if(t.dataset.i!==undefined){bills[t.dataset.i][t.dataset.k]=t.value;calc()}});
+$("bills").addEventListener("click",e=>{if(e.target.dataset.del!==undefined){bills.splice(+e.target.dataset.del,1);renderBills()}});
+$("add").onclick=()=>{bills.push(["",0,1]);renderBills()};
+["freq","first","pay","save"].forEach(id=>$(id).addEventListener("input",calc));
+renderBills();
+</script>
+</body></html>
