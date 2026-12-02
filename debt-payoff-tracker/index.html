@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-3460345178700798">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3460345178700798" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Debt Payoff Tracker: Color In 100 Squares as You Pay (Online + Printable)</title>
+<meta name="description" content="A free debt payoff tracker. Enter your starting and current balance and 100 squares fill in, one per 1% paid off. Works on your phone, prints on one page, and saves in your browser.">
+<link rel="canonical" href="https://yeogreenji.github.io/debt-payoff-calculator/debt-payoff-tracker/">
+<meta property="og:title" content="Free Debt Payoff Tracker (100 squares)">
+<meta property="og:image" content="https://yeogreenji.github.io/debt-payoff-calculator/debt-payoff-tracker/tracker.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How does a debt payoff tracker work?","acceptedAnswer":{"@type":"Answer","text":"Each square stands for 1% of the debt you started with. When you have paid off 37%, 37 squares are filled in. Update the current balance after each payment."}},
+{"@type":"Question","name":"Should I track each debt or the total?","acceptedAnswer":{"@type":"Answer","text":"Both help. The total shows overall progress. A tracker per debt gives you a finish line you reach sooner, which is the idea behind the debt snowball."}},
+{"@type":"Question","name":"Is my data saved?","acceptedAnswer":{"@type":"Answer","text":"Only in your own browser on this device. Nothing is sent anywhere."}}]}
+</script>
+<style>
+:root{--bg:#faf8f4;--card:#fff;--ink:#1d2321;--muted:#5d6763;--line:#e3ded5;--accent:#1f6f5c;--accent2:#c8553d;--soft:#eef5f2;--warn:#fff4e5}
+@media (prefers-color-scheme:dark){:root{--bg:#141817;--card:#1d2321;--ink:#eef1ef;--muted:#a3aeaa;--line:#323a37;--accent:#5fc3a5;--accent2:#f08a70;--soft:#1f2c28;--warn:#3a2f1e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:880px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.9rem;line-height:1.2;margin:.2em 0 .3em}
+h2{font-size:1.3rem;margin:2em 0 .5em}
+p.lead{color:var(--muted);margin:0 0 1.2em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:6px 4px;text-align:left;border-bottom:1px solid var(--line);font-size:.95rem}
+th{font-weight:600;color:var(--muted);font-size:.85rem}
+input,select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;min-width:0}
+td.x{width:36px}
+button{font:inherit;border:0;border-radius:8px;padding:9px 14px;cursor:pointer}
+.btn{background:var(--accent);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600}
+.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
+.del{background:transparent;color:var(--muted);padding:6px 8px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-top:12px}
+.row label{flex:1 1 200px;font-size:.9rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.res h3{margin:0 0 6px;font-size:1.05rem}
+.big{font-size:1.6rem;font-weight:700}
+.muted{color:var(--muted);font-size:.9rem}
+.win{outline:2px solid var(--accent)}
+.note{background:var(--warn);border-radius:8px;padding:10px 12px;margin-top:12px;font-size:.92rem}
+.cta{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:24px}
+.cta a.btn{display:inline-block;text-decoration:none;margin-top:8px}
+ol.order{margin:.3em 0 0;padding-left:1.2em}
+a{color:var(--accent)}
+footer{margin-top:40px;color:var(--muted);font-size:.85rem}
+@media (max-width:640px){.grid{grid-template-columns:1fr}.debts thead{display:none}.debts tr{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}.debts td{border:0;padding:0}.debts td.name{grid-column:1/3}.debts td.x{width:auto;align-self:end}.debts td[data-label]::before{content:attr(data-label);display:block;font-size:.78rem;color:var(--muted);margin-bottom:2px}}
+</style>
+<style>
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:420px;margin:12px auto}
+.sq{aspect-ratio:1;border:1.5px solid var(--line);border-radius:4px;background:var(--card)}
+.sq.on{background:var(--accent);border-color:var(--accent)}
+.big{font-size:2.2rem;font-weight:700;color:var(--accent);text-align:center;margin:.2em 0 0}
+.muted{color:var(--muted)}
+.debts td input{padding:6px}
+@media (max-width:640px){.debts td:nth-child(2)::before{content:"Start";display:block;font-size:.75rem;color:var(--muted)}.debts td:nth-child(3)::before{content:"Now";display:block;font-size:.75rem;color:var(--muted)}}
+@media print{body{background:#fff;color:#000}.noprint,nav,ins{display:none!important}.card{border:0}.sq{border-color:#999}.sq.on{background:#2f6b5a!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body><main>
+<p class="noprint"><a href="../">&larr; Debt payoff calculator</a></p>
+<h1>Free Debt Payoff Tracker</h1>
+<p class="lead">Type in what you owed at the start and what you owe now. One square fills in for every 1% you have paid off. Add one row per debt, or one row for your total.</p>
+
+<div class="card">
+<table class="debts"><thead><tr><th>Debt</th><th>Starting balance</th><th>Current balance</th><th>Paid off</th><th class="noprint"></th></tr></thead><tbody id="rows"></tbody></table>
+<div class="row noprint"><button class="ghost" id="add">+ Add a debt</button><button class="ghost" id="print">Print this tracker</button></div>
+<p class="big" id="pct">0%</p>
+<p class="muted" style="text-align:center;margin:0" id="sum">paid off</p>
+<div class="grid" id="grid"></div>
+<p class="muted" style="text-align:center;font-size:.85rem">Saved in this browser only. Nothing is sent anywhere.</p>
+</div>
+
+<h2>How to use it</h2>
+<p>1. Add each debt with the balance it had when you started paying it down. If you started long ago, use today's balance as the start and track from here.</p>
+<p>2. After each payment, update the current balance. The squares and the percent update right away.</p>
+<p>3. Print it and stick it on the fridge if you like coloring squares in by hand. Each square equals 1% of the total you started with.</p>
+
+<h2>Why a visual tracker helps</h2>
+<p>Big balances move slowly, so it is easy to feel stuck even when you are making progress. Seeing squares fill in turns each payment into something you can see. Pair it with a plan: the <a href="../">snowball vs avalanche calculator</a> shows which debt to pay first and your debt-free date.</p>
+
+<div class="card noprint" style="margin-top:24px">
+<h2 style="margin-top:0">Want it in a spreadsheet?</h2>
+<p>The 2027 Budget &amp; Debt Payoff Spreadsheet has this 100-square tracker built in, plus a progress bar for each debt, a snowball or avalanche plan with your debt-free date, savings goals and a monthly budget. Google Sheets and Excel.</p>
+<img src="tracker.png" alt="Debt payoff tracker sheet with 100 squares filled in" style="width:100%;height:auto;border-radius:10px">
+<p><a class="btn" href="https://jihyunan.gumroad.com/l/budget-sheet?utm_source=tracker-page">See the spreadsheet</a></p>
+<p class="muted">Or start with the <a href="https://jihyunan.gumroad.com/l/free-budget-mini?utm_source=tracker-page">free one-month budget sheet</a>.</p>
+</div>
+
+<nav class="related noprint"><h2>More calculators</h2><p><a href="../">Snowball vs avalanche</a> · <a href="../credit-card-payoff/">Credit card payoff</a> · <a href="../debt-snowball-spreadsheet/">Debt snowball spreadsheet</a> · <a href="../pay-off-10000-credit-card-debt/">Pay off $10,000 of credit card debt</a> · <a href="../savings-goal/">Savings goal</a></p></nav>
+<p class="muted" style="font-size:.85rem">Not financial advice.</p>
+</main>
+<script>
+const K="dpt-v1",rows=document.getElementById("rows"),grid=document.getElementById("grid");
+for(let i=0;i<100;i++){const d=document.createElement("div");d.className="sq";grid.appendChild(d)}
+function load(){try{return JSON.parse(localStorage.getItem(K))||null}catch(e){return null}}
+function save(d){try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}}
+let data=load()||[{n:"Credit card",s:6000,c:4200},{n:"Car loan",s:12000,c:9600}];
+const f=v=>"$"+Math.round(v).toLocaleString("en-US");
+function render(){rows.innerHTML="";data.forEach((d,i)=>{const tr=document.createElement("tr");
+tr.innerHTML=`<td><input value="${(d.n||"").replace(/"/g,"&quot;")}" data-k="n" data-i="${i}" aria-label="Debt name" placeholder="Debt name"></td><td><input type="number" min="0" value="${d.s}" data-k="s" data-i="${i}" aria-label="Starting balance" placeholder="Starting balance"></td><td><input type="number" min="0" value="${d.c}" data-k="c" data-i="${i}" aria-label="Current balance" placeholder="Current balance"></td><td class="p"></td><td class="x noprint"><button class="del" data-del="${i}" aria-label="Remove">&times;</button></td>`;rows.appendChild(tr)});update()}
+function update(){let S=0,P=0;[...rows.children].forEach((tr,i)=>{const d=data[i],s=+d.s||0,c=Math.min(+d.c||0,s),p=s-c;S+=s;P+=p;tr.querySelector(".p").textContent=s?f(p)+" ("+Math.round(p/s*100)+"%)":""});
+const pct=S?Math.round(P/S*100):0;document.getElementById("pct").textContent=pct+"%";document.getElementById("sum").textContent=S?`${f(P)} of ${f(S)} paid off`:"paid off";
+[...grid.children].forEach((q,i)=>q.classList.toggle("on",i<pct));save(data)}
+rows.addEventListener("input",e=>{const t=e.target;if(t.dataset.k){data[t.dataset.i][t.dataset.k]=t.dataset.k==="n"?t.value:t.value;update()}});
+rows.addEventListener("click",e=>{const i=e.target.dataset.del;if(i!==undefined){data.splice(+i,1);render()}});
+document.getElementById("add").onclick=()=>{data.push({n:"",s:0,c:0});render()};
+document.getElementById("print").onclick=()=>window.print();
+render();
+</script>
+</body></html>
