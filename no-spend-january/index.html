@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-3460345178700798">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3460345178700798" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No Spend January 2027 Tracker: Free Printable Calendar + Savings Counter</title>
+<meta name="description" content="A free no spend January 2027 tracker. Tap each day you spend nothing extra, write your rules, and see roughly how much you kept. Works on your phone, prints on one page, saves in your browser.">
+<link rel="canonical" href="https://yeogreenji.github.io/debt-payoff-calculator/no-spend-january/">
+<meta property="og:title" content="No Spend January 2027 Tracker (free, printable)">
+<meta property="og:image" content="https://yeogreenji.github.io/debt-payoff-calculator/assets/pins/budget-pin18-nospend.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is a no spend January?","acceptedAnswer":{"@type":"Answer","text":"A month where you only pay for the things you need, such as rent, bills, groceries and getting to work, and skip extras like takeout, shopping and subscriptions you can pause. You write your own list of what is allowed before the month starts."}},
+{"@type":"Question","name":"What counts as a no spend day?","acceptedAnswer":{"@type":"Answer","text":"A day with no spending outside your allowed list. Paying a bill that was already due still counts as a no spend day."}},
+{"@type":"Question","name":"How much can a no spend month save?","acceptedAnswer":{"@type":"Answer","text":"It depends on your usual extra spending. If you normally spend $25 a day on extras and manage 20 no spend days, that is about $500 kept. The tracker multiplies your no spend days by the amount you enter."}},
+{"@type":"Question","name":"Is my data saved?","acceptedAnswer":{"@type":"Answer","text":"Only in your own browser on this device. Nothing is sent anywhere."}}]}
+</script>
+<style>
+:root{--bg:#faf8f4;--card:#fff;--ink:#1d2321;--muted:#5d6763;--line:#e3ded5;--accent:#1f6f5c;--accent2:#c8553d;--soft:#eef5f2;--warn:#fff4e5}
+@media (prefers-color-scheme:dark){:root{--bg:#141817;--card:#1d2321;--ink:#eef1ef;--muted:#a3aeaa;--line:#323a37;--accent:#5fc3a5;--accent2:#f08a70;--soft:#1f2c28;--warn:#3a2f1e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:880px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.9rem;line-height:1.2;margin:.2em 0 .3em}
+h2{font-size:1.3rem;margin:2em 0 .5em}
+p.lead{color:var(--muted);margin:0 0 1.2em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:6px 4px;text-align:left;border-bottom:1px solid var(--line);font-size:.95rem}
+th{font-weight:600;color:var(--muted);font-size:.85rem}
+input,select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;min-width:0}
+td.x{width:36px}
+button{font:inherit;border:0;border-radius:8px;padding:9px 14px;cursor:pointer}
+.btn{background:var(--accent);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600}
+.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
+.del{background:transparent;color:var(--muted);padding:6px 8px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-top:12px}
+.row label{flex:1 1 200px;font-size:.9rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.res h3{margin:0 0 6px;font-size:1.05rem}
+.big{font-size:1.6rem;font-weight:700}
+.muted{color:var(--muted);font-size:.9rem}
+.win{outline:2px solid var(--accent)}
+.note{background:var(--warn);border-radius:8px;padding:10px 12px;margin-top:12px;font-size:.92rem}
+.cta{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:24px}
+.cta a.btn{display:inline-block;text-decoration:none;margin-top:8px}
+ol.order{margin:.3em 0 0;padding-left:1.2em}
+a{color:var(--accent)}
+footer{margin-top:40px;color:var(--muted);font-size:.85rem}
+@media (max-width:640px){.grid{grid-template-columns:1fr}.debts thead{display:none}.debts tr{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}.debts td{border:0;padding:0}.debts td.name{grid-column:1/3}.debts td.x{width:auto;align-self:end}.debts td[data-label]::before{content:attr(data-label);display:block;font-size:.78rem;color:var(--muted);margin-bottom:2px}}
+</style>
+<style>
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:12px 0}
+.dow{font-size:.78rem;color:var(--muted);text-align:center;font-weight:600}
+.day{aspect-ratio:1;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-weight:600;display:flex;align-items:center;justify-content:center;position:relative;padding:0}
+.day.ns{background:var(--accent);border-color:var(--accent);color:#fff}
+.day.sp{background:var(--warn);border-color:var(--accent2);color:var(--accent2)}
+.day.sp::after{content:"\00d7";position:absolute;right:5px;top:1px;font-size:.9rem}
+.day.blank{visibility:hidden}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-top:8px}
+.stats b{display:block;font-size:1.6rem;color:var(--accent)}
+.stats span{font-size:.82rem;color:var(--muted)}
+.lists{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+textarea{width:100%;min-height:120px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.legend{font-size:.85rem;color:var(--muted);text-align:center}
+@media (max-width:640px){.lists{grid-template-columns:1fr}.day{border-radius:6px;font-size:.9rem}}
+@media print{body{background:#fff;color:#000}.noprint,nav,ins{display:none!important}.card{border:0}.day{border-color:#999}.day.ns{background:#2f6b5a!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}textarea{border:1px solid #999}}
+</style>
+</head>
+<body><main>
+<p class="noprint"><a href="../">&larr; Debt payoff calculator</a></p>
+<h1>No Spend January 2027 Tracker</h1>
+<p class="lead">Tap a day once when you spend nothing extra (green), twice if you did spend (red), three times to clear it. Enter what you usually spend on extras in a day and the tracker shows roughly how much you kept.</p>
+
+<div class="card">
+<div class="row noprint">
+<label>Month<select id="month"></select></label>
+<label>Usual extra spending per day ($)<input id="daily" type="number" min="0" step="1" inputmode="decimal" value="25"></label>
+</div>
+<h2 id="title" style="text-align:center;margin:.8em 0 .2em">January 2027</h2>
+<div class="cal" id="cal"></div>
+<p class="legend">Green = no spend day · Red = spent on extras</p>
+<div class="stats">
+<div><b id="nsd">0</b><span>no spend days</span></div>
+<div><b id="streak">0</b><span>longest streak</span></div>
+<div><b id="kept">$0</b><span>kept (estimate)</span></div>
+</div>
+<div class="lists">
+<label class="muted">Allowed (needs)<textarea id="allow">Rent and bills
+Groceries (from the list)
+Gas / transit to work
+Medicine</textarea></label>
+<label class="muted">Not this month<textarea id="deny">Takeout and delivery
+Coffee out
+Online shopping
+New clothes
+Subscriptions I can pause</textarea></label>
+</div>
+<div class="row noprint"><button class="ghost" id="print">Print this tracker</button><button class="ghost" id="reset">Clear days</button></div>
+<p class="muted" style="text-align:center;font-size:.85rem">Saved in this browser only. Nothing is sent anywhere.</p>
+</div>
+
+<h2>How to do a no spend January</h2>
+<p>1. Before January 1, write two lists: what you will still pay for (needs) and what you are skipping this month. Bills that are already due do not break a no spend day.</p>
+<p>2. Each evening, tap the day. Green if you only spent on your allowed list, red if you bought something extra. A red day is not a failure; it just shows where the money goes.</p>
+<p>3. Move what you kept. At the end of the month, send the amount you saved to an emergency fund or an extra debt payment so it does not quietly get spent in February.</p>
+
+<h2>Where to put the money you keep</h2>
+<p>If you carry a credit card balance, an extra payment usually beats a savings account because card interest is so high. The <a href="../credit-card-payoff/">credit card payoff calculator</a> shows how many months an extra $300 or $500 takes off. If you have no emergency savings yet, start there: the <a href="../emergency-fund/">emergency fund calculator</a> shows how long it takes to build one.</p>
+
+<div class="card noprint" style="margin-top:24px">
+<h2 style="margin-top:0">Plan the rest of 2027</h2>
+<p>The 2027 Budget &amp; Debt Payoff Spreadsheet takes it from one month to the whole year: a monthly budget vs actual, a paycheck-by-paycheck plan, a snowball or avalanche plan with your debt-free date, 12 savings goals and a 100-square debt tracker. Google Sheets and Excel, $7.99.</p>
+<p><a class="btn" href="https://jihyunan.gumroad.com/l/budget-sheet?utm_source=nospend-page">See the spreadsheet</a></p>
+<p class="muted">Or start with the <a href="https://jihyunan.gumroad.com/l/free-budget-mini?utm_source=nospend-page">free one-month budget sheet</a>.</p>
+</div>
+
+<nav class="related noprint"><h2>More free tools</h2><p><a href="../debt-payoff-tracker/">Debt payoff tracker (100 squares)</a> · <a href="../paycheck-budget/">Paycheck budget calculator</a> · <a href="../budget-50-30-20/">50/30/20 budget</a> · <a href="../savings-goal/">Savings goal</a> · <a href="../emergency-fund/">Emergency fund</a> · <a href="../">Snowball vs avalanche</a></p></nav>
+<p class="muted" style="font-size:.85rem">Not financial advice.</p>
+</main>
+<script>
+const K="nsj-v1",cal=document.getElementById("cal"),msel=document.getElementById("month");
+function load(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return {}}}
+function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+let st=load();st.days=st.days||{};st.m=st.m||"2027-01";if(st.daily==null)st.daily=25;
+const names=["January","February","March","April","May","June","July","August","September","October","November","December"];
+for(let y=2026;y<=2027;y++)for(let m=1;m<=12;m++){if(y===2026&&m<12)continue;const v=y+"-"+String(m).padStart(2,"0");const o=document.createElement("option");o.value=v;o.textContent=names[m-1]+" "+y;msel.appendChild(o)}
+msel.value=st.m;document.getElementById("daily").value=st.daily;
+["allow","deny"].forEach(id=>{const t=document.getElementById(id);if(st[id]!=null)t.value=st[id];t.oninput=()=>{st[id]=t.value;save()}});
+function render(){const [y,m]=st.m.split("-").map(Number);document.getElementById("title").textContent=names[m-1]+" "+y;
+document.title=(m===1?"No Spend January ":"No Spend "+names[m-1]+" ")+y+" Tracker: Free Printable Calendar + Savings Counter";
+cal.innerHTML="";["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(d=>{const e=document.createElement("div");e.className="dow";e.textContent=d;cal.appendChild(e)});
+const first=new Date(y,m-1,1).getDay(),n=new Date(y,m,0).getDate();
+for(let i=0;i<first;i++){const b=document.createElement("div");b.className="day blank";cal.appendChild(b)}
+const md=st.days[st.m]||{};
+for(let d=1;d<=n;d++){const b=document.createElement("button");b.className="day"+(md[d]===1?" ns":md[d]===2?" sp":"");b.textContent=d;b.dataset.d=d;b.setAttribute("aria-label",names[m-1]+" "+d);cal.appendChild(b)}
+stats()}
+function stats(){const md=st.days[st.m]||{};const [y,m]=st.m.split("-").map(Number);const n=new Date(y,m,0).getDate();let c=0,best=0,run=0;
+for(let d=1;d<=n;d++){if(md[d]===1){c++;run++;best=Math.max(best,run)}else run=0}
+document.getElementById("nsd").textContent=c;document.getElementById("streak").textContent=best;
+document.getElementById("kept").textContent="$"+Math.round(c*(+st.daily||0)).toLocaleString("en-US");save()}
+cal.addEventListener("click",e=>{const d=e.target.dataset.d;if(!d)return;const md=st.days[st.m]=st.days[st.m]||{};md[d]=((md[d]||0)+1)%3;if(!md[d])delete md[d];
+e.target.className="day"+(md[d]===1?" ns":md[d]===2?" sp":"");stats()});
+msel.onchange=()=>{st.m=msel.value;render()};
+document.getElementById("daily").oninput=e=>{st.daily=+e.target.value||0;stats()};
+document.getElementById("print").onclick=()=>window.print();
+document.getElementById("reset").onclick=()=>{st.days[st.m]={};render()};
+render();
+</script>
+</body></html>
