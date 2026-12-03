@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-3460345178700798">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3460345178700798" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>100 Envelope Challenge &amp; 52 Week Savings Challenge Tracker (Free, Printable)</title>
+<meta name="description" content="Free savings challenge tracker for the 100 envelope challenge ($5,050), the half version ($1,275) and the 52 week challenge ($1,378). Tap each envelope or week as you save. Works on your phone, prints on one page.">
+<link rel="canonical" href="https://yeogreenji.github.io/debt-payoff-calculator/savings-challenge/">
+<meta property="og:title" content="100 Envelope & 52 Week Savings Challenge Tracker">
+<meta property="og:image" content="https://yeogreenji.github.io/debt-payoff-calculator/assets/pins/budget-pin19-envelope.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How much is the 100 envelope challenge?","acceptedAnswer":{"@type":"Answer","text":"Envelopes numbered 1 to 100, each holding that many dollars, add up to $5,050. Filling one envelope a day takes 100 days; two a day takes 50."}},
+{"@type":"Question","name":"How much does the 52 week savings challenge save?","acceptedAnswer":{"@type":"Answer","text":"Saving $1 in week 1, $2 in week 2 and so on up to $52 in week 52 adds up to $1,378 over a year. The reverse version starts at $52 so the hardest weeks come first, before holiday spending."}},
+{"@type":"Question","name":"Is there a smaller version of the 100 envelope challenge?","acceptedAnswer":{"@type":"Answer","text":"Yes. Using 50 envelopes numbered 1 to 50 adds up to $1,275. It is a common starting point if $5,050 is too much right now."}},
+{"@type":"Question","name":"Is my data saved?","acceptedAnswer":{"@type":"Answer","text":"Only in your own browser on this device. Nothing is sent anywhere."}}]}
+</script>
+<style>
+:root{--bg:#faf8f4;--card:#fff;--ink:#1d2321;--muted:#5d6763;--line:#e3ded5;--accent:#1f6f5c;--accent2:#c8553d;--soft:#eef5f2;--warn:#fff4e5}
+@media (prefers-color-scheme:dark){:root{--bg:#141817;--card:#1d2321;--ink:#eef1ef;--muted:#a3aeaa;--line:#323a37;--accent:#5fc3a5;--accent2:#f08a70;--soft:#1f2c28;--warn:#3a2f1e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:880px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.9rem;line-height:1.2;margin:.2em 0 .3em}
+h2{font-size:1.3rem;margin:2em 0 .5em}
+p.lead{color:var(--muted);margin:0 0 1.2em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:6px 4px;text-align:left;border-bottom:1px solid var(--line);font-size:.95rem}
+th{font-weight:600;color:var(--muted);font-size:.85rem}
+input,select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;min-width:0}
+td.x{width:36px}
+button{font:inherit;border:0;border-radius:8px;padding:9px 14px;cursor:pointer}
+.btn{background:var(--accent);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600}
+.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
+.del{background:transparent;color:var(--muted);padding:6px 8px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-top:12px}
+.row label{flex:1 1 200px;font-size:.9rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.res h3{margin:0 0 6px;font-size:1.05rem}
+.big{font-size:1.6rem;font-weight:700}
+.muted{color:var(--muted);font-size:.9rem}
+.win{outline:2px solid var(--accent)}
+.note{background:var(--warn);border-radius:8px;padding:10px 12px;margin-top:12px;font-size:.92rem}
+.cta{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:24px}
+.cta a.btn{display:inline-block;text-decoration:none;margin-top:8px}
+ol.order{margin:.3em 0 0;padding-left:1.2em}
+a{color:var(--accent)}
+footer{margin-top:40px;color:var(--muted);font-size:.85rem}
+@media (max-width:640px){.grid{grid-template-columns:1fr}.debts thead{display:none}.debts tr{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}.debts td{border:0;padding:0}.debts td.name{grid-column:1/3}.debts td.x{width:auto;align-self:end}.debts td[data-label]::before{content:attr(data-label);display:block;font-size:.78rem;color:var(--muted);margin-bottom:2px}}
+</style>
+<style>
+.tiles{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:12px 0}
+.t{aspect-ratio:1;border:1.5px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:.85rem;font-weight:600;padding:0;display:flex;align-items:center;justify-content:center}
+.t.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-top:8px}
+.stats b{display:block;font-size:1.5rem;color:var(--accent)}
+.stats span{font-size:.82rem;color:var(--muted)}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin:12px 0 4px}
+.bar i{display:block;height:100%;background:var(--accent);width:0}
+@media (max-width:640px){.t{font-size:.72rem;border-radius:4px}.tiles{gap:3px}}
+@media print{body{background:#fff;color:#000}.noprint,nav,ins{display:none!important}.card{border:0}.t{border-color:#999}.t.on{background:#2f6b5a!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body><main>
+<p class="noprint"><a href="../">&larr; Debt payoff calculator</a></p>
+<h1>Savings Challenge Tracker</h1>
+<p class="lead">Pick a challenge, then tap each envelope or week when you put the money aside. The total, what is left and your progress update as you go.</p>
+
+<div class="card">
+<div class="row noprint">
+<label>Challenge<select id="ch">
+<option value="env100">100 envelope challenge ($5,050)</option>
+<option value="env50">50 envelope challenge ($1,275)</option>
+<option value="wk52">52 week challenge ($1,378)</option>
+<option value="wk52r">52 week challenge, reverse ($1,378)</option>
+</select></label>
+<label>Multiply amounts by<select id="mul"><option value="1">1x</option><option value="0.5">0.5x (half)</option><option value="2">2x</option><option value="5">5x</option></select></label>
+</div>
+<h2 id="title" style="text-align:center;margin:.8em 0 .2em">100 Envelope Challenge</h2>
+<div class="tiles" id="tiles"></div>
+<div class="bar"><i id="bar"></i></div>
+<div class="stats">
+<div><b id="saved">$0</b><span>saved</span></div>
+<div><b id="left">$0</b><span>left to go</span></div>
+<div><b id="done">0</b><span id="unit">envelopes done</span></div>
+</div>
+<div class="row noprint"><button class="ghost" id="print">Print this tracker</button><button class="ghost" id="reset">Clear</button></div>
+<p class="muted" style="text-align:center;font-size:.85rem">Saved in this browser only. Nothing is sent anywhere.</p>
+</div>
+
+<h2>How the 100 envelope challenge works</h2>
+<p>Number 100 envelopes from 1 to 100. Each day, pick one at random and put that many dollars in it (envelope 37 gets $37). After all 100, you have $5,050. Random picks mix easy days with hard ones, so you never face all the big envelopes at the end. If you save digitally, tap the number here and move the money to a savings account instead of using cash.</p>
+<h2>Which challenge should you pick?</h2>
+<p>$5,050 in 100 days averages about $50 a day, which is a lot on a tight budget. The 50 envelope version ($1,275) or the 52 week challenge ($1,378, about $26 a week on average) are easier starting points. Use the multiplier to scale any of them to fit your paycheck.</p>
+<h2>Saving while you have debt</h2>
+<p>A small emergency fund keeps a surprise bill from going on a credit card. Once you have that, extra money usually works harder paying down high-interest debt. The <a href="../emergency-fund/">emergency fund calculator</a> and the <a href="../">snowball vs avalanche calculator</a> help you decide how to split it.</p>
+
+<div class="card noprint" style="margin-top:24px">
+<h2 style="margin-top:0">Track every goal in one place</h2>
+<p>The 2027 Budget &amp; Debt Payoff Spreadsheet has 12 savings goals with progress bars, a monthly budget vs actual, a paycheck-by-paycheck plan and a debt payoff plan with your debt-free date. Google Sheets and Excel, $7.99.</p>
+<p><a class="btn" href="https://jihyunan.gumroad.com/l/budget-sheet?utm_source=challenge-page">See the spreadsheet</a></p>
+<p class="muted">Or start with the <a href="https://jihyunan.gumroad.com/l/free-budget-mini?utm_source=challenge-page">free one-month budget sheet</a>.</p>
+</div>
+
+<nav class="related noprint"><h2>More free tools</h2><p><a href="../no-spend-january/">No spend January 2027 tracker</a> · <a href="../debt-payoff-tracker/">Debt payoff tracker (100 squares)</a> · <a href="../savings-goal/">Savings goal calculator</a> · <a href="../emergency-fund/">Emergency fund</a> · <a href="../paycheck-budget/">Paycheck budget</a> · <a href="../budget-50-30-20/">50/30/20 budget</a></p></nav>
+<p class="muted" style="font-size:.85rem">Not financial advice.</p>
+</main>
+<script>
+const K="sc-v1",tiles=document.getElementById("tiles"),chS=document.getElementById("ch"),mulS=document.getElementById("mul");
+const CH={env100:{n:100,t:"100 Envelope Challenge",u:"envelopes done",amt:i=>i},env50:{n:50,t:"50 Envelope Challenge",u:"envelopes done",amt:i=>i},wk52:{n:52,t:"52 Week Savings Challenge",u:"weeks done",amt:i=>i},wk52r:{n:52,t:"52 Week Challenge (Reverse)",u:"weeks done",amt:i=>53-i}};
+function load(){try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){return {}}}
+function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+let st=load();st.ch=CH[st.ch]?st.ch:"env100";st.mul=st.mul||1;st.done=st.done||{};
+chS.value=st.ch;mulS.value=String(st.mul);
+const f=v=>"$"+(Math.round(v*100)/100).toLocaleString("en-US",{maximumFractionDigits:2});
+function render(){const c=CH[st.ch];document.getElementById("title").textContent=c.t+(st.mul!=1?" ("+st.mul+"x)":"");document.getElementById("unit").textContent=c.u;
+tiles.innerHTML="";const d=st.done[st.ch]||{};
+for(let i=1;i<=c.n;i++){const b=document.createElement("button");const a=c.amt(i)*st.mul;b.className="t"+(d[i]?" on":"");b.textContent=st.ch.startsWith("wk")?f(a).slice(1):a;b.dataset.i=i;b.title=(st.ch.startsWith("wk")?"Week "+i+": ":"Envelope: ")+f(a);b.setAttribute("aria-label",b.title);tiles.appendChild(b)}
+stats()}
+function stats(){const c=CH[st.ch],d=st.done[st.ch]||{};let tot=0,s=0,n=0;for(let i=1;i<=c.n;i++){const a=c.amt(i)*st.mul;tot+=a;if(d[i]){s+=a;n++}}
+document.getElementById("saved").textContent=f(s);document.getElementById("left").textContent=f(tot-s);document.getElementById("done").textContent=n+" / "+c.n;document.getElementById("bar").style.width=(tot?s/tot*100:0)+"%";save()}
+tiles.addEventListener("click",e=>{const i=e.target.dataset.i;if(!i)return;const d=st.done[st.ch]=st.done[st.ch]||{};if(d[i])delete d[i];else d[i]=1;e.target.classList.toggle("on",!!d[i]);stats()});
+chS.onchange=()=>{st.ch=chS.value;render()};mulS.onchange=()=>{st.mul=+mulS.value;render()};
+document.getElementById("print").onclick=()=>window.print();
+document.getElementById("reset").onclick=()=>{st.done[st.ch]={};render()};
+render();
+</script>
+</body></html>
