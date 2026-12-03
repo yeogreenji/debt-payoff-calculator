@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-3460345178700798">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3460345178700798" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holiday Debt Payoff Calculator: Clear Christmas Credit Card Debt in 3, 6 or 12 Months</title>
+<meta name="description" content="Free holiday debt payoff calculator. Enter your Christmas credit card balance and APR to see the monthly payment to pay it off by March, June or December 2027, the interest, and the cost of paying only the minimum.">
+<link rel="canonical" href="https://yeogreenji.github.io/debt-payoff-calculator/holiday-debt-payoff/">
+<meta property="og:title" content="Holiday Debt Payoff Calculator">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How much a month to pay off $1,500 of holiday credit card debt?","acceptedAnswer":{"@type":"Answer","text":"At 22.99% APR with no new purchases: about $519 a month to clear it in 3 months ($58 interest), $267 a month for 6 months ($102 interest), or $141 a month for 12 months ($193 interest)."}},
+{"@type":"Question","name":"What is the fastest way to pay off Christmas debt?","acceptedAnswer":{"@type":"Answer","text":"Pick a payoff date, pay a fixed amount every month instead of the minimum, stop adding to the card, and put any extra money such as a third paycheck or a tax refund toward the balance."}}]}
+</script>
+<style>
+:root{--bg:#faf8f4;--card:#fff;--ink:#1d2321;--muted:#5d6763;--line:#e3ded5;--accent:#1f6f5c;--accent2:#c8553d;--soft:#eef5f2;--warn:#fff4e5}
+@media (prefers-color-scheme:dark){:root{--bg:#141817;--card:#1d2321;--ink:#eef1ef;--muted:#a3aeaa;--line:#323a37;--accent:#5fc3a5;--accent2:#f08a70;--soft:#1f2c28;--warn:#3a2f1e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:880px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.9rem;line-height:1.2;margin:.2em 0 .3em}
+h2{font-size:1.3rem;margin:2em 0 .5em}
+p.lead{color:var(--muted);margin:0 0 1.2em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:6px 4px;text-align:left;border-bottom:1px solid var(--line);font-size:.95rem}
+th{font-weight:600;color:var(--muted);font-size:.85rem}
+input,select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;min-width:0}
+td.x{width:36px}
+button{font:inherit;border:0;border-radius:8px;padding:9px 14px;cursor:pointer}
+.btn{background:var(--accent);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600}
+.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
+.del{background:transparent;color:var(--muted);padding:6px 8px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-top:12px}
+.row label{flex:1 1 200px;font-size:.9rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.res h3{margin:0 0 6px;font-size:1.05rem}
+.big{font-size:1.6rem;font-weight:700}
+.muted{color:var(--muted);font-size:.9rem}
+.win{outline:2px solid var(--accent)}
+.note{background:var(--warn);border-radius:8px;padding:10px 12px;margin-top:12px;font-size:.92rem}
+.cta{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:24px}
+.cta a.btn{display:inline-block;text-decoration:none;margin-top:8px}
+ol.order{margin:.3em 0 0;padding-left:1.2em}
+a{color:var(--accent)}
+footer{margin-top:40px;color:var(--muted);font-size:.85rem}
+@media (max-width:640px){.grid{grid-template-columns:1fr}.debts thead{display:none}.debts tr{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}.debts td{border:0;padding:0}.debts td.name{grid-column:1/3}.debts td.x{width:auto;align-self:end}.debts td[data-label]::before{content:attr(data-label);display:block;font-size:.78rem;color:var(--muted);margin-bottom:2px}}
+</style>
+<style>
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.res div{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card)}
+.res div.best{border:2px solid var(--accent);background:var(--soft)}
+.res b{display:block;font-size:1.25rem}
+table th,table td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}table td.n,table th.n{text-align:right}
+@media (max-width:640px){.res{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<p class="muted"><a href="../">&larr; Debt payoff calculator</a></p>
+<h1>Holiday Debt Payoff Calculator</h1>
+<p class="lead">Put the holidays on a credit card? Enter what you charged and your card's APR. See the monthly payment to clear it in 3, 6 or 12 months, the interest each plan costs, and what happens if you pay only the minimum.</p>
+
+<div class="card">
+<div class="row">
+<label>Holiday balance ($)<input type="number" id="bal" min="0" step="1" inputmode="decimal" value="1500"></label>
+<label>Card APR (%)<input type="number" id="apr" min="0" step="0.01" inputmode="decimal" value="22.99"></label>
+<label>Pay it off by<select id="goal"><option value="3">March 2027 (3 months)</option><option value="6" selected>June 2027 (6 months)</option><option value="12">December 2027 (12 months)</option></select></label>
+</div>
+<p class="sum" id="sum" style="font-size:1.15rem;margin:12px 0 0"></p>
+<div class="res" id="res"></div>
+<p class="muted" id="minline" style="margin-top:12px"></p>
+</div>
+
+<h2>How much does holiday debt cost?</h2>
+<p>Example: $1,500 at 22.99% APR, fixed payments, no new purchases. Interest is charged monthly at APR &divide; 12.</p>
+<table style="width:100%;border-collapse:collapse;margin:8px 0"><tr><th>Plan</th><th class="n">Monthly payment</th><th class="n">Total interest</th></tr>
+<tr><td>Paid off in 3 months</td><td class="n">$519.28</td><td class="n">$57.84</td></tr>
+<tr><td>Paid off in 6 months</td><td class="n">$267.03</td><td class="n">$102.17</td></tr>
+<tr><td>Paid off in 12 months</td><td class="n">$141.11</td><td class="n">$193.29</td></tr>
+<tr><td>Minimum only (1% + interest, $25 floor)</td><td class="n">starts at $43.74</td><td class="n" id="exmin">$1,783.50 over 9 yr 5 mo</td></tr></table>
+
+<h2>A simple plan to clear it</h2>
+<ol>
+<li><b>Pick a date and a fixed payment.</b> The calculator gives you the number. Set it as an automatic payment so it happens without thinking.</li>
+<li><b>Stop adding to the card</b> until it is paid. Use debit or cash for January.</li>
+<li><b>Find the money.</b> A <a href="../no-spend-january/">no spend January</a> and a <a href="../budget-50-30-20/">50/30/20 budget</a> are quick ways to free up cash. Paid every other Friday? A <a href="../biweekly-pay-calendar-2027/">3-paycheck month</a> can cover a big chunk.</li>
+<li><b>Big balance or a high rate?</b> Check whether a <a href="../balance-transfer/">0% balance transfer</a> saves money after the fee.</li>
+<li><b>Other debts too?</b> Put them all in the <a href="../">snowball vs avalanche calculator</a> to get the best order.</li>
+</ol>
+
+<div class="cta">
+<strong>Plan every debt and every paycheck for 2027</strong>
+<p style="margin:.4em 0 0">The <b>2027 Budget &amp; Debt Payoff Spreadsheet</b> tracks up to 10 debts month by month, shows your debt-free date, and puts your budget next to it. Google Sheets + Excel, with printable planner pages. $7.99.</p>
+<a class="btn" href="https://jihyunan.gumroad.com/l/budget-sheet?utm_source=holiday-debt">Get the spreadsheet</a>
+<p style="margin:.6em 0 0;font-size:.92em">Not ready to buy? Start with the <a href="https://jihyunan.gumroad.com/l/free-budget-mini?utm_source=holiday-debt">free monthly budget spreadsheet + printables</a> ($0).</p>
+</div>
+
+<nav class="related"><h2>More free tools</h2><p><a href="../credit-card-payoff/">Credit card payoff</a> · <a href="../credit-card-minimum-payment/">Credit card minimum payment</a> · <a href="../credit-card-interest/">Credit card interest</a> · <a href="../balance-transfer/">Balance transfer</a> · <a href="../no-spend-january/">No spend January 2027</a> · <a href="../biweekly-pay-calendar-2027/">2027 biweekly pay calendar</a> · <a href="../savings-challenge/">Savings challenges</a> · <a href="../">Snowball vs avalanche</a></p></nav>
+<footer>Estimates use monthly interest of APR/12 and assume no new purchases or fees; your card issuer's math may differ slightly. Not financial advice. Made by Brie Lab. This site may show Google ads. <a href="/privacy.html">Privacy</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);const f=n=>"$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+function pmt(b,r,n){return r?b*r/(1-Math.pow(1+r,-n)):b/n}
+function minOnly(b,r){let m=0,i=0;while(b>0.005&&m<1200){const it=b*r;let p=Math.max(25,b*0.01+it);if(p>b+it)p=b+it;b=b+it-p;i+=it;m++}return {m,i}}
+function load(){try{return JSON.parse(localStorage.getItem("holdebt-v1"))||{}}catch(e){return {}}}
+function save(o){try{localStorage.setItem("holdebt-v1",JSON.stringify(o))}catch(e){}}
+const st=load();["bal","apr","goal"].forEach(k=>{if(st[k])$(k).value=st[k]});
+function run(){const b=+$("bal").value||0,a=+$("apr").value||0,g=+$("goal").value,r=a/1200;save({bal:$("bal").value,apr:$("apr").value,goal:$("goal").value});
+if(b<=0){$("sum").textContent="Enter your holiday balance.";$("res").innerHTML="";$("minline").textContent="";return}
+$("res").innerHTML=[3,6,12].map(n=>{const p=pmt(b,r,n),i=p*n-b;return `<div class="${n===g?"best":""}">${n} months<b>${f(p)}/mo</b>Interest ${f(i)}</div>`}).join("");
+const p=pmt(b,r,g);$("sum").innerHTML=`Pay <b>${f(p)}</b> a month for ${g} months to clear ${f(b)}. Total interest: <b>${f(p*g-b)}</b>.`;
+const mo=minOnly(b,r);$("minline").innerHTML=`Minimum payments only (1% of balance + interest, at least $25): about <b>${Math.floor(mo.m/12)} yr ${mo.m%12} mo</b> and <b>${f(mo.i)}</b> in interest.`}
+["bal","apr","goal"].forEach(id=>{$(id).addEventListener("input",run);$(id).addEventListener("change",run)});run();
+const e=minOnly(1500,22.99/1200);$("exmin").textContent=f(e.i)+" over "+Math.floor(e.m/12)+" yr "+(e.m%12)+" mo";
+</script>
+</body></html>
