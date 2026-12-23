@@ -7,6 +7,6 @@ Enter debts (balance, APR, minimum payment) and a monthly payment. It shows the 
 - `calc.js`: pure simulation (monthly interest = balance × APR / 12, minimums first, extra and freed-up payments roll to the next target in the same month).
 - `index.html`: UI.
 
-Want a spreadsheet version with a monthly budget and expense tracker? [2027 Budget & Debt Payoff Spreadsheet](https://jihyunan.gumroad.com/l/budget-sheet) (Google Sheets + Excel).
+Want a spreadsheet version with a monthly budget and expense tracker? [2027 Budget & Debt Payoff Spreadsheet](https://studioyeodan.gumroad.com/l/budget-sheet) (Google Sheets + Excel).
 
 Estimates only, not financial advice. MIT License.
